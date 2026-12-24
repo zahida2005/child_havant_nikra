@@ -1,0 +1,583 @@
+package com.kids.havantnikra.ui.screens
+
+import android.app.Activity
+import android.content.Intent
+import android.speech.RecognizerIntent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.kids.havantnikra.domain.model.QuestionType
+import com.kids.havantnikra.domain.model.Story
+import com.kids.havantnikra.domain.model.StoryQuestion
+import com.kids.havantnikra.ui.theme.HintParagraphHighlight
+import com.kids.havantnikra.ui.theme.ReadingCreamBackground
+import com.kids.havantnikra.ui.theme.SuccessGreen
+import com.kids.havantnikra.ui.theme.SuccessGreenContainer
+import com.kids.havantnikra.ui.viewmodel.StorySessionUiState
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun QuizScreen(
+    story: Story,
+    sessionState: StorySessionUiState,
+    isAiEnabled: Boolean,
+    onSpeak: (String) -> Unit,
+    onSubmitAnswer: (Int) -> Unit,
+    onRevealHint: () -> Unit,
+    onNextQuestion: () -> Unit,
+    onUpdateOpenAnswer: (String) -> Unit,
+    onSubmitOpenAnswerToAi: () -> Unit,
+    onFinishBonusToSummary: (Boolean) -> Unit,
+    onBackToReading: () -> Unit
+) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = if (sessionState.isOnAiBonusQuestion) {
+                            "שאלת בונוס פתוחה ✨"
+                        } else {
+                            "משימת הבנה (${sessionState.currentQuestionIndex + 1}/${story.questions.size})"
+                        }
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBackToReading) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = "חזרה לסיפור")
+                    }
+                }
+            )
+        }
+    ) { innerPadding ->
+        if (sessionState.isOnAiBonusQuestion) {
+            AiBonusOpenQuestionView(
+                prompt = sessionState.aiOpenQuestionPrompt,
+                answerInput = sessionState.childOpenAnswerInput,
+                isEvaluating = sessionState.isEvaluatingOpenAnswer,
+                evaluation = sessionState.openAnswerEvaluation,
+                errorMessage = sessionState.openAnswerError,
+                onSpeak = onSpeak,
+                onUpdateInput = onUpdateOpenAnswer,
+                onSubmitToAi = onSubmitOpenAnswerToAi,
+                onFinish = onFinishBonusToSummary,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+            )
+        } else {
+            val question = story.questions.getOrNull(sessionState.currentQuestionIndex) ?: return@Scaffold
+            StandardQuestionView(
+                story = story,
+                question = question,
+                questionIndex = sessionState.currentQuestionIndex,
+                totalQuestions = story.questions.size,
+                selectedIndex = sessionState.selectedAnswerIndex,
+                isCorrect = sessionState.isCurrentAnswerCorrect,
+                showHintButton = sessionState.showHintButton,
+                isHintRevealed = sessionState.isHintRevealed,
+                onSpeak = onSpeak,
+                onSubmitAnswer = onSubmitAnswer,
+                onRevealHint = onRevealHint,
+                onNextQuestion = onNextQuestion,
+                isLastQuestion = sessionState.currentQuestionIndex == story.questions.lastIndex && !isAiEnabled,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+            )
+        }
+    }
+}
+
+@Composable
+private fun StandardQuestionView(
+    story: Story,
+    question: StoryQuestion,
+    questionIndex: Int,
+    totalQuestions: Int,
+    selectedIndex: Int?,
+    isCorrect: Boolean?,
+    showHintButton: Boolean,
+    isHintRevealed: Boolean,
+    onSpeak: (String) -> Unit,
+    onSubmitAnswer: (Int) -> Unit,
+    onRevealHint: () -> Unit,
+    onNextQuestion: () -> Unit,
+    isLastQuestion: Boolean,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        LinearProgressIndicator(
+            progress = { (questionIndex + 1).toFloat() / totalQuestions.toFloat() },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(8.dp)
+        )
+
+        // Comprehension Dimension Badge
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Surface(
+                color = MaterialTheme.colorScheme.primaryContainer,
+                shape = RoundedCornerShape(50)
+            ) {
+                Text(
+                    text = "ממד הבנה: ${question.parsedDimension.hebrewTitle}",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                )
+            }
+            IconButton(onClick = { onSpeak(question.question) }) {
+                Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "הקרא שאלה")
+            }
+        }
+
+        // Question Prompt Card
+        Card(
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier.padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (question.parsedType == QuestionType.HIGHLIGHT_EVIDENCE) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Default.Search,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            text = "משימת בלש הטקסט!",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+                Text(
+                    text = question.question,
+                    style = MaterialTheme.typography.headlineSmall
+                )
+            }
+        }
+
+        // Answer Options (Multiple Choice vs Highlight Evidence Sentence Picker)
+        when (question.parsedType) {
+            QuestionType.MULTIPLE_CHOICE -> {
+                question.options.forEachIndexed { idx, optionText ->
+                    val isThisSelected = selectedIndex == idx
+                    val borderColor = when {
+                        isThisSelected && isCorrect == true -> SuccessGreen
+                        isThisSelected && isCorrect == false -> MaterialTheme.colorScheme.error
+                        else -> MaterialTheme.colorScheme.outlineVariant
+                    }
+                    val containerColor = when {
+                        isThisSelected && isCorrect == true -> SuccessGreenContainer
+                        else -> MaterialTheme.colorScheme.surface
+                    }
+                    Card(
+                        shape = RoundedCornerShape(18.dp),
+                        colors = CardDefaults.cardColors(containerColor = containerColor),
+                        border = BorderStroke(if (isThisSelected) 2.dp else 1.dp, borderColor),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable(enabled = isCorrect != true) { onSubmitAnswer(idx) }
+                    ) {
+                        Text(
+                            text = optionText,
+                            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
+                            modifier = Modifier.padding(18.dp)
+                        )
+                    }
+                }
+            }
+
+            QuestionType.HIGHLIGHT_EVIDENCE -> {
+                val targetParagraph = story.paragraphs.getOrNull(question.evidenceParagraphIndex)
+                    ?: story.paragraphs.firstOrNull()
+
+                Text(
+                    text = "לחץ על המשפט מתוך הפסקה שמוכיח את התשובה:",
+                    style = MaterialTheme.typography.titleMedium
+                )
+
+                Card(
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(containerColor = ReadingCreamBackground),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        targetParagraph?.sentences?.forEachIndexed { sIdx, sentence ->
+                            val isThisSelected = selectedIndex == sIdx
+                            val borderColor = when {
+                                isThisSelected && isCorrect == true -> SuccessGreen
+                                isThisSelected && isCorrect == false -> MaterialTheme.colorScheme.error
+                                else -> MaterialTheme.colorScheme.outlineVariant
+                            }
+                            val bgColor = when {
+                                isThisSelected && isCorrect == true -> SuccessGreenContainer
+                                else -> MaterialTheme.colorScheme.surface
+                            }
+                            Card(
+                                shape = RoundedCornerShape(14.dp),
+                                colors = CardDefaults.cardColors(containerColor = bgColor),
+                                border = BorderStroke(if (isThisSelected) 2.dp else 1.dp, borderColor),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable(enabled = isCorrect != true) { onSubmitAnswer(sIdx) }
+                            ) {
+                                Text(
+                                    text = "🔍 $sentence",
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    modifier = Modifier.padding(14.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Smart Feedback: Correct Answer Celebration
+        AnimatedVisibility(visible = isCorrect == true) {
+            Card(
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = SuccessGreenContainer),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Default.CheckCircle,
+                            contentDescription = null,
+                            tint = SuccessGreen,
+                            modifier = Modifier.size(28.dp)
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Text(
+                            text = "פיצחת את הרמז! כל הכבוד בלש! 🎉",
+                            style = MaterialTheme.typography.titleLarge,
+                            color = SuccessGreen
+                        )
+                    }
+                    Button(
+                        onClick = onNextQuestion,
+                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp)
+                    ) {
+                        Text(
+                            text = if (isLastQuestion) "לסיכום המשימה! 🏆" else "לשאלה הבאה ⬅️",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                    }
+                }
+            }
+        }
+
+        // Smart Feedback: Wrong Answer -> Do NOT reveal answer! Offer "קבל רמז" + highlighted paragraph
+        AnimatedVisibility(visible = isCorrect == false) {
+            Card(
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer
+                ),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        text = "עדיין לא... בלש טוב בודק שוב את הראיות ובוחר מחדש!",
+                        style = MaterialTheme.typography.titleMedium
+                    )
+
+                    if (showHintButton && !isHintRevealed) {
+                        FilledTonalButton(onClick = onRevealHint) {
+                            Icon(Icons.Default.Lightbulb, contentDescription = null)
+                            Spacer(Modifier.width(6.dp))
+                            Text("קבל רמז 💡")
+                        }
+                    }
+
+                    if (isHintRevealed) {
+                        Text(
+                            text = "💡 רמז: ${question.hint}",
+                            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold)
+                        )
+                        val evidenceParagraph = story.paragraphs.getOrNull(question.evidenceParagraphIndex)
+                        if (evidenceParagraph != null) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(
+                                        color = HintParagraphHighlight,
+                                        shape = RoundedCornerShape(14.dp)
+                                    )
+                                    .padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text(
+                                    text = "📖 מתוך פסקה ${question.evidenceParagraphIndex + 1} בסיפור:",
+                                    style = MaterialTheme.typography.labelLarge
+                                )
+                                Text(
+                                    text = evidenceParagraph.sentences.joinToString(" "),
+                                    style = MaterialTheme.typography.bodyLarge
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AiBonusOpenQuestionView(
+    prompt: String,
+    answerInput: String,
+    isEvaluating: Boolean,
+    evaluation: com.kids.havantnikra.data.remote.OpenAnswerEvaluation?,
+    errorMessage: String?,
+    onSpeak: (String) -> Unit,
+    onUpdateInput: (String) -> Unit,
+    onSubmitToAi: () -> Unit,
+    onFinish: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var voiceUnavailableMsg by remember { mutableStateOf<String?>(null) }
+
+    val speechLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val spoken = result.data
+                ?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+                ?.firstOrNull()
+                ?.trim()
+            if (!spoken.isNullOrBlank()) {
+                val combined = if (answerInput.isBlank()) spoken else "$answerInput $spoken"
+                onUpdateInput(combined)
+            }
+        }
+    }
+
+    Column(
+        modifier = modifier
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Card(
+            shape = RoundedCornerShape(22.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.primaryContainer
+            ),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier.padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.AutoAwesome, contentDescription = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            text = "בונוס בלש AI (כוכב נוסף!)",
+                            style = MaterialTheme.typography.titleLarge
+                        )
+                    }
+                    IconButton(onClick = { onSpeak(prompt) }) {
+                        Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "השמע שאלה")
+                    }
+                }
+                Text(
+                    text = prompt,
+                    style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold)
+                )
+                Text(
+                    text = "אפשר להקליד או להקליט בקול – שגיאות כתיב בכלל לא משנות, רק ההבנה!",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+        }
+
+        OutlinedTextField(
+            value = answerInput,
+            onValueChange = onUpdateInput,
+            label = { Text("התשובה שלי") },
+            placeholder = { Text("כתוב כאן או לחץ על המיקרופון כדי לדבר...") },
+            minLines = 3,
+            enabled = !isEvaluating && evaluation == null,
+            shape = RoundedCornerShape(16.dp),
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        if (evaluation == null) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                OutlinedButton(
+                    onClick = {
+                        runCatching {
+                            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                                putExtra(
+                                    RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                                    RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
+                                )
+                                putExtra(RecognizerIntent.EXTRA_LANGUAGE, "he-IL")
+                                putExtra(RecognizerIntent.EXTRA_PROMPT, "דבר עכשיו בעברית...")
+                            }
+                            speechLauncher.launch(intent)
+                        }.onFailure {
+                            voiceUnavailableMsg = "זיהוי דיבור אינו זמין במכשיר זה – אפשר להקליד את התשובה."
+                        }
+                    },
+                    enabled = !isEvaluating,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(Icons.Default.Mic, contentDescription = null)
+                    Spacer(Modifier.width(6.dp))
+                    Text("דבר בעברית")
+                }
+
+                Button(
+                    onClick = onSubmitToAi,
+                    enabled = !isEvaluating && answerInput.trim().isNotEmpty(),
+                    modifier = Modifier.weight(1.2f)
+                ) {
+                    if (isEvaluating) {
+                        CircularProgressIndicator(modifier = Modifier.size(20.dp))
+                    } else {
+                        Text("בדוק תשובה ✨")
+                    }
+                }
+            }
+        }
+
+        voiceUnavailableMsg?.let {
+            Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+        }
+
+        errorMessage?.let {
+            Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+        }
+
+        evaluation?.let { eval ->
+            Card(
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = SuccessGreenContainer),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(
+                        text = if (eval.understood) "🌟 בונוס הבנה הושג!" else "💡 תודה על השיתוף!",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = SuccessGreen
+                    )
+                    Text(text = eval.feedback, style = MaterialTheme.typography.bodyLarge)
+                    Button(
+                        onClick = { onFinish(eval.understood) },
+                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(54.dp)
+                    ) {
+                        Text("לסיכום המשימה! 🏆", style = MaterialTheme.typography.titleMedium)
+                    }
+                }
+            }
+        }
+
+        if (evaluation == null) {
+            TextButton(
+                onClick = { onFinish(false) },
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            ) {
+                Text("דלג ועבור לסיכום המשימה")
+            }
+        }
+    }
+}

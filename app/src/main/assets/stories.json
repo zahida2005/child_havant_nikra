@@ -1,0 +1,1112 @@
+[
+  {
+    "id": "story_001",
+    "title": "התעלומה של הרובוט האבוד",
+    "level": "easy",
+    "topic": "מדע והרפתקאות",
+    "preReadingQuestion": "אם היה לך רובוט קטן בבית, לאן הוא היה יכול לברוח?",
+    "vocabulary": [
+      {"word": "עקבות", "definition": "סימנים שנשארים על הקרקע אחרי שמישהו הלך שם", "example": "ראינו עקבות של כלב על החול בים."},
+      {"word": "מסקרן", "definition": "משהו שמעורר רצון לדעת עליו עוד", "example": "הספר החדש שקניתי ממש מסקרן."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "ביום שלישי בבוקר, דני נכנס לחדר שלו וגילה שרובי הרובוט נעלם מהמדף.",
+          "על הרצפה נשארו רק עקבות קטנים של שמן מכונות שהובילו אל החלון הפתוח.",
+          "דני חשב שזה מאוד מסקרן, כי רובי אף פעם לא יצא לבד מהבית."
+        ],
+        "checkpointQuestion": {"question": "איך דני ידע שרובי יצא דרך החלון?", "options": ["הוא ראה עקבות של שמן על הרצפה", "רובי השאיר לו פתק על המיטה"], "correctIndex": 0}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "דני ירד במהירות אל הגינה והקשיב היטב לכל רחש.",
+          "פתאום הוא שמע צפצוף חלש מאחורי שיח הוורדים הגדול.",
+          "שם ישב רובי וניסה להחזיק ציפור קטנה שנפלה מהקן, כדי להחזיר אותה בזהירות לענף."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s01_q1", "dimension": "literal", "type": "multiple_choice", "question": "איפה דני מצא בסוף את רובי?", "options": ["במטבח ליד המקרר", "מאחורי שיח הוורדים בגינה", "על גג הבית"], "correctIndex": 1, "hint": "חזור לפסקה השנייה וחפש איפה נשמע הצפצוף.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s01_q2", "dimension": "inference", "type": "multiple_choice", "question": "מה אפשר ללמוד על האופי של רובי מהסיפור?", "options": ["שהוא רובוט אכפתי שאוהב לעזור", "שהוא רובוט שובב שאוהב להרוס דברים", "שהוא מפחד מציפורים"], "correctIndex": 0, "hint": "שים לב מה רובי ניסה לעשות עם הציפור הקטנה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s01_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמוכיח שרובי יצא דרך החלון.", "options": [], "correctIndex": 0, "hint": "חפש בפסקה הראשונה את המשפט שמזכיר את החלון.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 1},
+      {"id": "s01_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "איזו כותרת נוספת הכי מתאימה לסיפור?", "options": ["היום שבו רובי התקלקל", "הגינה החדשה של דני", "משימת ההצלה של רובי"], "correctIndex": 2, "hint": "חשוב מה הייתה הסיבה האמיתית שרובי יצא החוצה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2}
+    ]
+  },
+  {
+    "id": "story_002",
+    "title": "הגול של השוער המחליף",
+    "level": "easy",
+    "topic": "ספורט וכדורגל",
+    "preReadingQuestion": "האם קרה לך פעם שהיית צריך לעשות משהו חדש וקצת פחדת?",
+    "vocabulary": [
+      {"word": "היסס", "definition": "התלבט ולא היה בטוח אם כדאי לו לפעול", "example": "הוא היסס לרגע לפני שקפץ למים הקרים."},
+      {"word": "עודדו", "definition": "קראו קריאות תמיכה כדי לתת למישהו כוח וביטחון", "example": "כל החברים עודדו את נועה בריצה."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "בדקה האחרונה של משחק הכדורגל בהפסקה, השוער של הכיתה נפל ונפצע בברך.",
+          "החברים חיפשו מישהו שיחליף אותו, וכולם הסתכלו על איתי.",
+          "איתי היסס, כי הוא אף פעם לא עמד בשער לפני כן וחשש שהכדור ייכנס."
+        ],
+        "checkpointQuestion": {"question": "למה איתי היסס לעמוד בשער?", "options": ["כי הוא היה עייף מדי", "כי הוא אף פעם לא היה שוער ופחד לטעות"], "correctIndex": 1}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "החברים לקבוצה עודדו אותו ואמרו שמה שחשוב זה רק לנסות.",
+          "איתי לבש את הכפפות, נשם עמוק, וזינק בדיוק בזמן כדי להדוף את הבעיטה האחרונה.",
+          "השריקה לסיום נשמעה, וכל הכיתה רצה לחבק אותו."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s02_q1", "dimension": "vocabulary", "type": "multiple_choice", "question": "מה המשמעות של המילה 'היסס' במשפט 'איתי היסס'?", "options": ["שמח מאוד וקפץ", "כעס על החברים", "התלבט ולא היה בטוח"], "correctIndex": 2, "hint": "קרא את ההמשך של אותו משפט – איך איתי הרגיש?", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2},
+      {"id": "s02_q2", "dimension": "inference", "type": "multiple_choice", "question": "מה עזר לאיתי להסכים בסוף להיות השוער?", "options": ["התמיכה והעידוד של החברים שלו", "המורה הבטיח לו פרס", "השוער השני כעס עליו"], "correctIndex": 0, "hint": "קרא את המשפט הראשון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s02_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמספר שאיתי הצליח לעצור את הכדור.", "options": [], "correctIndex": 0, "hint": "חפש בפסקה השנייה מה קרה בבעיטה האחרונה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s02_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "מהו המסר המרכזי של הסיפור?", "options": ["אסור לשחק כדורגל בהפסקה", "שווה לנסות דברים חדשים גם כשקצת מפחדים", "רק שוערים מנוסים יכולים לנצח"], "correctIndex": 1, "hint": "חשוב מה קרה כשאיתי התגבר על הפחד שלו.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1}
+    ]
+  },
+  {
+    "id": "story_003",
+    "title": "מגדל הלגו הכי גבוה",
+    "level": "easy",
+    "topic": "יצירה ובנייה",
+    "preReadingQuestion": "מה הדבר הכי גדול או הכי מיוחד שבנית פעם מקוביות או מלגו?",
+    "vocabulary": [
+      {"word": "יציב", "definition": "חזק, עומד במקום ולא נופל בקלות", "example": "שולחן עם ארבע רגליים חזקות הוא שולחן יציב."},
+      {"word": "בסיס", "definition": "החלק התחתון שעליו נשען כל המבנה", "example": "לפני שבונים מגדל גבוה, צריך לבנות בסיס רחב."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "יותם ואחיו הקטן החליטו לבנות ביום שבת את מגדל הלגו הכי גבוה בבית.",
+          "בניסיון הראשון הם שמו קובייה אחת על השנייה בשורה דקה, אבל כשהמגדל הגיע לגובה הברך הוא התמוטט.",
+          "יותם הבין שהמגדל לא היה יציב כי החלק התחתון שלו היה צר מדי."
+        ],
+        "checkpointQuestion": {"question": "למה המגדל נפל בניסיון הראשון?", "options": ["כי החלק התחתון שלו היה צר מדי", "כי החתול קפץ עליו"], "correctIndex": 0}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "בניסיון השני הם בנו בסיס רחב וחזק מעשר קוביות גדולות, ורק מעליו עלו לגובה.",
+          "הפעם המגדל צמח עוד ועוד, עד שהוא עבר אפילו את הגובה של הספה בסלון.",
+          "שניהם צחקו בגאווה וצילמו את המגדל לפני שאמא קראה להם לארוחת צהריים."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s03_q1", "dimension": "literal", "type": "multiple_choice", "question": "לאיזה גובה הגיע המגדל בניסיון השני?", "options": ["לגובה הברך", "גבוה יותר מהספה בסלון", "עד התקרה"], "correctIndex": 1, "hint": "קרא את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s03_q2", "dimension": "vocabulary", "type": "multiple_choice", "question": "מה הכוונה במילה 'בסיס' בסיפור?", "options": ["הקובייה הכי גבוהה במגדל", "החלק התחתון שעליו עומד המגדל", "הקופסה שבה שומרים את הלגו"], "correctIndex": 1, "hint": "בדוק איפה הם בנו את הבסיס בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s03_q3", "dimension": "inference", "type": "multiple_choice", "question": "מה אפשר ללמוד על יותם מהדרך שבה פעל?", "options": ["שהוא מוותר מהר כשקשה לו", "שהוא לומד מטעויות ומנסה דרך חכמה יותר", "שהוא לא אוהב לשחק עם אחיו"], "correctIndex": 1, "hint": "שים לב מה הוא עשה אחרי שהמגדל הראשון נפל.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2},
+      {"id": "s03_q4", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמסביר מה האחים שינו כדי שהמגדל לא ייפול.", "options": [], "correctIndex": 0, "hint": "חפש במשפט הראשון של הפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0}
+    ]
+  },
+  {
+    "id": "story_004",
+    "title": "הכלבלב שפחד מהרעם",
+    "level": "easy",
+    "topic": "בעלי חיים",
+    "preReadingQuestion": "איך אפשר לעזור לבעל חיים שנבהל מרעש חזק?",
+    "vocabulary": [
+      {"word": "רעד", "definition": "זז מהר בתנועות קטנות בגלל פחד או קור", "example": "הגור הקטן רעד כשהרוח נשבה בחוץ."},
+      {"word": "מרגיע", "definition": "עוזר להפסיק לפחד ולהרגיש בטוח", "example": "שיר שקט לפני השינה הוא מאוד מרגיע."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "בערב חורפי אחד התחילה סערה חזקה, ורעם גדול הרעיד את החלונות.",
+          "טופי הכלבלב הקטן נבהל מאוד, רץ להתחבא מתחת למיטה של מאיה ורעד מרוב פחד.",
+          "מאיה שמעה אותו מייבב והבינה מיד שהוא חושב שמשהו רע קורה בחוץ."
+        ],
+        "checkpointQuestion": {"question": "איפה טופי התחבא כשהתחילה הסערה?", "options": ["מאחורי הספה", "מתחת למיטה של מאיה"], "correctIndex": 1}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "מאיה לא משכה אותו בכוח, אלא התיישבה ליד המיטה עם שמיכה חמה ודיברה אליו בקול שקט ומרגיע.",
+          "אחרי כמה דקות טופי הוציא את האף שלו, ראה שמאיה רגועה, וקפץ להתכרבל בחיק שלה.",
+          "בפעם הבאה שנשמע רעם, טופי כבר רק מצמץ והמשיך לנמנם בשקט."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s04_q1", "dimension": "literal", "type": "multiple_choice", "question": "מה מאיה הביאה איתה כשישבה ליד המיטה?", "options": ["עצם גדולה", "שמיכה חמה", "פנס צהוב"], "correctIndex": 1, "hint": "בדוק את המשפט הראשון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s04_q2", "dimension": "inference", "type": "multiple_choice", "question": "למה טופי הפסיק לפחד בסוף הסיפור?", "options": ["כי הגשם הפסיק לרדת", "כי הוא הרגיש בטוח ליד מאיה הרגועה", "כי הוא שם אוזניות"], "correctIndex": 1, "hint": "קרא את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s04_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמראה איך מאיה נהגה בסבלנות עם הכלב.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט הראשון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s04_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "איזו כותרת נוספת מתאימה לסיפור?", "options": ["הסבלנות של מאיה", "טיול בגשם", "איך לאלף כלב לקפוץ"], "correctIndex": 0, "hint": "חשוב בזכות מי טופי נרגע.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0}
+    ]
+  },
+  {
+    "id": "story_005",
+    "title": "הפיצה שהכנו לבד",
+    "level": "easy",
+    "topic": "משפחה ובישול",
+    "preReadingQuestion": "אילו תוספות הכי טעימות לדעתך על פיצה?",
+    "vocabulary": [
+      {"word": "רידד", "definition": "שיטח בצק בעזרת מערוך כדי שיהיה דק ושטוח", "example": "אבא רידד את הבצק לצורה של עיגול."},
+      {"word": "ניחוח", "definition": "ריח טוב ונעים שמתפשט באוויר", "example": "מהמאפייה יצא ניחוח נהדר של לחם טרי."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "ביום חמישי בערב החליטו אורי ואבא שלו להכין ארוחת ערב מיוחדת – פיצה ביתית.",
+          "אורי פיזר קמח על השיש, רידד את הבצק במערוך, ומרוב התלהבות יצאה לו צורה של משולש מצחיק במקום עיגול.",
+          "אבא צחק ואמר שפיצה טעימה בכל צורה שהיא, אפילו אם היא נראית כמו חללית."
+        ],
+        "checkpointQuestion": {"question": "איזו צורה יצאה לבצק של אורי?", "options": ["צורה של משולש מצחיק", "עיגול מושלם"], "correctIndex": 0}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "הם מרחו רוטב עגבניות אדום, פיזרו גבינה צהובה וזיתים ירוקים, והכניסו את התבנית לתנור החם.",
+          "כעבור רבע שעה התפשט בכל הבית ניחוח נפלא של גבינה נמסה.",
+          "כשטעמו את הפיצה, אורי הכריז שזו הפיצה הכי טעימה בעולם כי הם הכינו אותה ביחד."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s05_q1", "dimension": "literal", "type": "multiple_choice", "question": "כמה זמן הייתה הפיצה בתנור?", "options": ["שעה שלמה", "חמש דקות", "רבע שעה"], "correctIndex": 2, "hint": "בדוק את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s05_q2", "dimension": "vocabulary", "type": "multiple_choice", "question": "מה הפירוש של המילה 'ניחוח' בסיפור?", "options": ["רעש חזק מהתנור", "ריח נעים שמתפשט באוויר", "צבע אדום של עגבניות"], "correctIndex": 1, "hint": "קרא את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s05_q3", "dimension": "inference", "type": "multiple_choice", "question": "למה אורי חשב שזו הפיצה הכי טעימה בעולם?", "options": ["כי הוא ואבא שלו נהנו להכין אותה ביחד", "כי הם קנו אותה במסעדה יקרה", "כי היא הייתה בצורת עיגול מושלם"], "correctIndex": 0, "hint": "קרא את המשפט האחרון בסיפור.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s05_q4", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמראה שאבא לא כעס שהבצק לא יצא עגול.", "options": [], "correctIndex": 0, "hint": "חפש במשפט האחרון של הפסקה הראשונה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2}
+    ]
+  },
+  {
+    "id": "story_006",
+    "title": "הטיול הראשון לירח",
+    "level": "easy",
+    "topic": "חלל",
+    "preReadingQuestion": "מה הדבר הראשון שהיית עושה אם היית נוחת היום על הירח?",
+    "vocabulary": [
+      {"word": "מרחפים", "definition": "נשארים באוויר בלי ליפול מיד למטה", "example": "בלונים מלאים בהליום מרחפים באוויר."},
+      {"word": "מכתש", "definition": "בור עגול וגדול באדמה, למשל על פני הירח", "example": "האסטרונאוטים הסתכלו לתוך מכתש עמוק."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "על הירח אין אוויר ואין רוח, וכוח המשיכה שם חלש הרבה יותר מאשר בכדור הארץ.",
+          "בגלל זה, כשאסטרונאוטים הולכים על הירח, הם מרגישים קלים מאוד וכמעט מרחפים בכל צעד.",
+          "אם ילד היה קופץ על הירח, הוא היה יכול לקפוץ לגובה של סל כדורסל בקלות."
+        ],
+        "checkpointQuestion": {"question": "למה אסטרונאוטים מרגישים קלים מאוד על הירח?", "options": ["כי כוח המשיכה שם חלש יותר", "כי הנעליים שלהם עשויות מנוצות"], "correctIndex": 0}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "פני השטח של הירח מכוסים באבק אפור ורך ובהמון בורות עגולים שנקראים מכתשים.",
+          "מכיוון שאין רוח ואין גשם על הירח, טביעות הנעליים שהשאירו האסטרונאוטים לפני יותר מחמישים שנה עדיין נמצאות שם.",
+          "הן יישארו על הירח עוד מיליוני שנים בלי להימחק."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s06_q1", "dimension": "literal", "type": "multiple_choice", "question": "איך נקראים הבורות העגולים שעל הירח?", "options": ["גבעות", "מכתשים", "עננים"], "correctIndex": 1, "hint": "קרא את המשפט הראשון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s06_q2", "dimension": "inference", "type": "multiple_choice", "question": "מדוע טביעות הנעליים של האסטרונאוטים לא נמחקו עד היום?", "options": ["כי מישהו צובע אותן מחדש כל שנה", "כי אין על הירח רוח או גשם שימחקו אותן", "כי האבק על הירח עשוי מבטון"], "correctIndex": 1, "hint": "בדוק את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s06_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמסביר כמה גבוה ילד היה יכול לקפוץ על הירח.", "options": [], "correctIndex": 0, "hint": "חפש במשפט האחרון של הפסקה הראשונה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2},
+      {"id": "s06_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "מהו הנושא המרכזי של הקטע?", "options": ["עובדות מעניינות על החיים והתנאים על הירח", "איך בונים חללית בבית", "מה האסטרונאוטים אוכלים לארוחת בוקר"], "correctIndex": 0, "hint": "חשוב על מה מדברות שתי הפסקאות יחד.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 0}
+    ]
+  },
+  {
+    "id": "story_007",
+    "title": "הנעליים החדשות של תום",
+    "level": "easy",
+    "topic": "חברות ובית ספר",
+    "preReadingQuestion": "מה היית עושה אם היית רואה חבר עצוב בהפסקה?",
+    "vocabulary": [
+      {"word": "התגאה", "definition": "הרגיש שמח ומרוצה מאוד ממשהו שיש לו או שעשה", "example": "עידו התגאה בציור היפה שצייר."},
+      {"word": "התלבט", "definition": "חשב מה כדאי לבחור בין שתי אפשרויות", "example": "דנה התלבטה אם לבחור גלידת וניל או שוקולד."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "תום הגיע לבית הספר עם נעלי ספורט לבנות וחדשות לגמרי, והתגאה בהן מאוד.",
+          "הוא הבטיח לעצמו שישמור עליהן נקיות ולא יתקרב לשלוליות שבחצר.",
+          "בהפסקה הוא ראה את חברו רון עומד עצוב ליד גדר בית הספר, כי הכדור שלו התגלגל לתוך הבוץ."
+        ],
+        "checkpointQuestion": {"question": "למה רון היה עצוב בהפסקה?", "options": ["כי הוא שכח את הכריך בבית", "כי הכדור שלו התגלגל לבוץ"], "correctIndex": 1}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "תום התלבט לרגע – הוא ממש לא רצה ללכלך את הנעליים הלבנות שלו.",
+          "אבל אז הוא נזכר שאפשר לנקות נעליים, בעוד שלעזור לחבר זה הרבה יותר חשוב.",
+          "הוא הלך בזהירות על האבנים, הוציא את הכדור מהבוץ, ושניהם שיחקו יחד עד הצלצול."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s07_q1", "dimension": "literal", "type": "multiple_choice", "question": "איך תום הצליח להוציא את הכדור בלי להרוס לגמרי את הנעליים?", "options": ["הוא הלך בזהירות על האבנים", "הוא הוריד את הנעליים והלך יחף", "הוא קרא למורה"], "correctIndex": 0, "hint": "בדוק את המשפט האחרון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s07_q2", "dimension": "vocabulary", "type": "multiple_choice", "question": "למה תום 'התלבט' בתחילת הפסקה השנייה?", "options": ["כי הוא לא ידע איזה משחק לשחק", "כי הוא רצה לעזור לרון אבל גם לשמור על הנעליים נקיות", "כי הוא לא זכר את השם של רון"], "correctIndex": 1, "hint": "קרא את המשפט הראשון והשני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s07_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמסביר מה שכנע את תום לעזור לחבר שלו.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s07_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "מה המסר של הסיפור?", "options": ["אסור לקנות נעליים לבנות", "חברות ועזרה לאחר חשובות יותר מחפצים חדשים", "תמיד צריך לשחק רק בכיתה"], "correctIndex": 1, "hint": "חשוב על ההחלטה שקיבל תום.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1}
+    ]
+  },
+  {
+    "id": "story_008",
+    "title": "הצב שניצח בדרך אחרת",
+    "level": "easy",
+    "topic": "טבע ובעלי חיים",
+    "preReadingQuestion": "במה לדעתך צב יכול להיות טוב יותר מארנב?",
+    "vocabulary": [
+      {"word": "שריון", "definition": "כיסוי קשה שמגן על הגוף של בעל חיים", "example": "הצב מכניס את הראש לתוך השריון כשהוא מרגיש סכנה."},
+      {"word": "התמדה", "definition": "להמשיך לנסות ולא לוותר גם כשזה לוקח זמן", "example": "בזכות ההתמדה שלה היא למדה לרכוב על אופניים."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "צבי היבשה הם אולי לא בעלי החיים הכי מהירים בעולם, אבל הם אלופים בהישרדות ובהתמדה.",
+          "השריון הקשה שלהם מחובר לעצמות הגוף שלהם ומשמש להם כמו בית נייד שמגן עליהם מטורפים.",
+          "בניגוד למה שרואים לפעמים בסרטים מצוירים, צב לא יכול לצאת מתוך השריון שלו ולהשאיר אותו מאחור."
+        ],
+        "checkpointQuestion": {"question": "האם צב יכול לצאת לגמרי מתוך השריון שלו?", "options": ["כן, כמו שמורידים מעיל", "לא, כי השריון מחובר לעצמות הגוף שלו"], "correctIndex": 1}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "יתרון מדהים נוסף של צבי יבשה גדולים הוא תוחלת החיים הארוכה שלהם.",
+          "חלק מצבי הענק יכולים לחיות יותר ממאה וחמישים שנה – הרבה יותר מבני אדם.",
+          "אולי הסוד שלהם הוא שהם פשוט לא ממהרים לשום מקום."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s08_q1", "dimension": "literal", "type": "multiple_choice", "question": "כמה שנים יכולים לחיות חלק מצבי הענק?", "options": ["עד עשר שנים", "יותר ממאה וחמישים שנה", "בדיוק חמישים שנה"], "correctIndex": 1, "hint": "בדוק את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s08_q2", "dimension": "inference", "type": "multiple_choice", "question": "למה הכותב השווה את השריון ל'בית נייד'?", "options": ["כי לצב יש טלוויזיה בפנים", "כי השריון נותן לו מחסה והגנה בכל מקום שאליו הוא הולך", "כי השריון עשוי מלבנים"], "correctIndex": 1, "hint": "קרא את המשפט השני בפסקה הראשונה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 1},
+      {"id": "s08_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמתקן טעות נפוצה מסרטים מצוירים.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט האחרון בפסקה הראשונה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2},
+      {"id": "s08_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "על מה מדבר הקטע בעיקר?", "options": ["תכונות מיוחדות של צבי יבשה", "המרוץ בין הצב לארנב", "איך לגדל צב באקווריום"], "correctIndex": 0, "hint": "חשוב אילו עובדות למדנו בשתי הפסקאות.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 0}
+    ]
+  },
+  {
+    "id": "story_009",
+    "title": "החיפוש אחרי המפתח האבוד",
+    "level": "easy",
+    "topic": "בלשים",
+    "preReadingQuestion": "כשמאבדים משהו בבית, מה הדרך הכי חכמה למצוא אותו?",
+    "vocabulary": [
+      {"word": "לשחזר", "definition": "לחזור במחשבה צעד אחרי צעד על מה שקרה קודם", "example": "כדי למצוא את השעון, ניסיתי לשחזר איפה הייתי אתמול."},
+      {"word": "נוצץ", "definition": "מבריק ומחזיר אור", "example": "מצאנו מטבע כסף נוצץ על המדרכה."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "שיר רצתה לצאת לרכוב על האופניים שלה, אבל גילתה שמפתח המנעול נעלם מהוו בכניסה.",
+          "היא חיפשה בכל הבית בלחץ ולא מצאה כלום, עד שאמא הציעה לה לעצור ולשחזר את הצעדים שלה מאתמול.",
+          "שיר עצמה עיניים ונזכרה שאתמול, מיד כשנכנסה הביתה, היא רצה למטבח לשתות כוס מים."
+        ],
+        "checkpointQuestion": {"question": "מה אמא הציעה לשיר לעשות כדי למצוא את המפתח?", "options": ["לקנות מנעול חדש", "לעצור ולשחזר את הצעדים שלה מאתמול"], "correctIndex": 1}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "היא הלכה למטבח והסתכלה ליד המקרר ועל השולחן, אבל המפתח לא היה שם.",
+          "לפתע היא ראתה משהו קטן ונוצץ מציץ מתוך קערת הפירות שעל השיש.",
+          "שיר צחקה כשהבינה שאתמול היא לקחה תפוח והניחה בטעות את המפתח בין הבננות."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s09_q1", "dimension": "literal", "type": "multiple_choice", "question": "איפה נמצא המפתח בסופו של דבר?", "options": ["בתוך קערת הפירות במטבח", "בכיס של המכנסיים", "מתחת לספה בסלון"], "correctIndex": 0, "hint": "בדוק את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s09_q2", "dimension": "vocabulary", "type": "multiple_choice", "question": "מה הכוונה במילה 'לשחזר' בסיפור?", "options": ["לצייר מפה של הבית", "להיזכר צעד אחרי צעד מה עשית קודם", "לשאול את השכנים"], "correctIndex": 1, "hint": "ראה מה שיר עשתה מיד אחרי ההצעה של אמא.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2},
+      {"id": "s09_q3", "dimension": "inference", "type": "multiple_choice", "question": "למה שיטת השחזור עבדה טוב יותר מחיפוש בלחץ?", "options": ["כי היא הובילה את שיר בדיוק למקום שבו היא הייתה אתמול", "כי המפתח השמיע צפצוף", "כי אמא החביאה לה את המפתח"], "correctIndex": 0, "hint": "חשוב איך שיר הגיעה למטבח.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2},
+      {"id": "s09_q4", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמסביר איך המפתח הגיע לתוך קערת הפירות.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט האחרון בסיפור.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2}
+    ]
+  },
+  {
+    "id": "story_010",
+    "title": "יום הגשם שהפך לחגיגה",
+    "level": "easy",
+    "topic": "יום-יום ודמיון",
+    "preReadingQuestion": "מה הכי כיף לעשות בבית כשאי אפשר לצאת החוצה בגלל גשם?",
+    "vocabulary": [
+      {"word": "התאכזבו", "definition": "הרגישו עצובים כשמשהו שציפו לו לא קרה", "example": "הילדים התאכזבו כשהמשחק בוטל."},
+      {"word": "מבצר", "definition": "מבנה מוגן וסגור שבנוי כמו טירה קטנה", "example": "בנינו מבצר מכריות ושמיכות בסלון."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "גל ואחותו ליה חיכו כל השבוע ליום שבת כדי ללכת לפארק השעשועים.",
+          "כשהם קמו בבוקר וראו גשם שוטף בחוץ, שניהם התאכזבו מאוד וחשבו שהיום שלהם נהרס.",
+          "ליה הסתכלה על הכיסאות בסלון ופתאום עלה לה רעיון מבריק."
+        ],
+        "checkpointQuestion": {"question": "למה גל וליה התאכזבו בבוקר?", "options": ["כי ירד גשם ואי אפשר היה ללכת לפארק", "כי הטלוויזיה התקלקלה"], "correctIndex": 0}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "הם חיברו ארבעה כיסאות, פרסו מעליהם סדין גדול, והקימו מבצר סודי מלא בכריות ופנסים.",
+          "בתוך המבצר הם שיחקו משחקי קופסה, אכלו פופקורן וסיפרו סיפורים מצחיקים.",
+          "בערב גל אמר לליה שאולי זה טוב שירד גשם, כי ככה הם המציאו את הלונה-פארק של הסלון."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s10_q1", "dimension": "literal", "type": "multiple_choice", "question": "ממה בנו גל וליה את המבצר שלהם?", "options": ["מכיסאות, סדין, כריות ופנסים", "מקופסאות קרטון ודבק", "מענפים שמצאו בחצר"], "correctIndex": 0, "hint": "בדוק את המשפט הראשון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s10_q2", "dimension": "inference", "type": "multiple_choice", "question": "איך השתנה מצב הרוח של הילדים מתחילת הסיפור ועד סופו?", "options": ["משמחה לעצב", "מאכזבה לשמחה והנאה", "מפחד לכעס"], "correctIndex": 1, "hint": "השווה בין הפסקה הראשונה למשפט האחרון.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s10_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמראה שגל שמח בסוף על יום הגשם.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט האחרון בסיפור.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s10_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "מה המסר העיקרי של הסיפור?", "options": ["עם קצת דמיון אפשר להפוך גם יום מאכזב ליום כיפי", "לא כדאי ללכת לפארק השעשועים בחורף", "פופקורן טעים רק בחושך"], "correctIndex": 0, "hint": "חשוב מה עשתה ליה במקום להמשיך להיות עצובה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2}
+    ]
+  },
+  {
+    "id": "story_011",
+    "title": "המפה הסודית בעליית הגג",
+    "level": "medium",
+    "topic": "בלשים והרפתקאות",
+    "preReadingQuestion": "אם היית מוצא מפה ישנה בבית של סבא, מה היית מצפה למצוא בקצה שלה?",
+    "vocabulary": [
+      {"word": "דהוי", "definition": "צבע שנהיה חלש ולא ברור בגלל שעבר הרבה זמן", "example": "החולצה נהייתה דהויה אחרי הרבה כביסות."},
+      {"word": "לפענח", "definition": "להבין משהו סודי, מוצפן או קשה לקריאה", "example": "הבלש הצליח לפענח את הקוד הסודי."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "בזמן שנועה ואחיה עומר עזרו לסבא לסדר את עליית הגג, הם מצאו קופסת פח חלודה.",
+          "בתוך הקופסה היה מונח דף צהוב ודהוי שעליו צוירה מפה של החצר האחורית.",
+          "בפינת המפה היה כתוב רמז אחד: 'עשרה צעדים צפונה מהעץ שנותן לימונים'."
+        ],
+        "checkpointQuestion": {"question": "איפה הילדים מצאו את המפה?", "options": ["מתחת לעץ הלימון בחצר", "בתוך קופסת פח בעליית הגג"], "correctIndex": 1}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "הילדים לא הצליחו לפענח בהתחלה לאיזה כיוון זה צפון, אז עומר הביא מצפן קטן מהחדר.",
+          "הם מדדו בדיוק עשרה צעדים מהעץ והגיעו אל אבן שטוחה וגדולה שהייתה מכוסה בעלים יבשים.",
+          "כשסבא ראה אותם מרימים את האבן, הוא חייך ואמר: 'אני רואה שמצאתם את קפסולת הזמן שהחבאתי כשהייתי בגילכם!'."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s11_q1", "dimension": "literal", "type": "multiple_choice", "question": "באיזה כלי עומר השתמש כדי למצוא את כיוון צפון?", "options": ["במפת הכוכבים", "במצפן קטן", "בשעון היד שלו"], "correctIndex": 1, "hint": "בדוק את המשפט הראשון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s11_q2", "dimension": "vocabulary", "type": "multiple_choice", "question": "למה הדף של המפה היה 'דהוי'?", "options": ["כי הוא היה ישן מאוד ועבר עליו הרבה זמן", "כי עומר שפך עליו מים", "כי הוא היה עשוי ממתכת"], "correctIndex": 0, "hint": "שים לב מי החביא את המפה ומתי הוא עשה את זה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s11_q3", "dimension": "inference", "type": "multiple_choice", "question": "למה סבא חייך כשראה אותם מרימים את האבן?", "options": ["כי הוא כעס שהם מלכלכים את החצר", "כי הוא שכח שיש להם חצר", "כי הוא שמח שהם הצליחו לפתור את החידה מילדותו"], "correctIndex": 2, "hint": "קרא את מה שסבא אמר להם במשפט האחרון.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s11_q4", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמגלה מי באמת החביא את האוצר.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט האחרון בסיפור.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2}
+    ]
+  },
+  {
+    "id": "story_012",
+    "title": "איך תמנונים מתחפשים?",
+    "level": "medium",
+    "topic": "טבע ומדע",
+    "preReadingQuestion": "איך לדעתך בעל חיים בלי שריון ובלי שיניים חדות מצליח להגן על עצמו בים?",
+    "vocabulary": [
+      {"word": "הסוואה", "definition": "דרך להסתתר על ידי הפיכה לדומה לסביבה", "example": "הזיקית משתמשת בהסוואה כדי שטורפים לא יראו אותה."},
+      {"word": "טורפים", "definition": "בעלי חיים שצדים בעלי חיים אחרים כדי לאכול אותם", "example": "כרישים הם טורפים שחיים באוקיינוס."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "התמנון נחשב לאחד מבעלי החיים החכמים ביותר באוקיינוס, והוא אלוף העולם בהסוואה.",
+          "בעור של התמנון יש אלפי תאים מיוחדים שמאפשרים לו לשנות את צבעו בתוך פחות משנייה.",
+          "אם הוא שוחה ליד סלע אפור, העור שלו הופך מיד לאפור ומחוספס בדיוק כמו הסלע."
+        ],
+        "checkpointQuestion": {"question": "כמה זמן לוקח לתמנון לשנות את הצבע שלו?", "options": ["פחות משנייה", "בערך עשר דקות"], "correctIndex": 0}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "יכולת ההסוואה עוזרת לתמנון להסתתר מפני טורפים גדולים כמו כרישים ודגים ענקיים.",
+          "ואם טורף בכל זאת מגלה אותו, לתמנון יש טריק נוסף: הוא משחרר ענן של דיו שחור למים.",
+          "ענן הדיו מבלבל את הטורף, ונותן לתמנון בדיוק מספיק זמן כדי לברוח למקום בטוח."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s12_q1", "dimension": "literal", "type": "multiple_choice", "question": "מה קורה לעור של התמנון כשהוא שוחה ליד סלע אפור?", "options": ["הוא הופך לצהוב וזוהר", "הוא הופך לאפור ומחוספס", "הוא נהיה קשה כמו אבן"], "correctIndex": 1, "hint": "קרא את המשפט האחרון בפסקה הראשונה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2},
+      {"id": "s12_q2", "dimension": "inference", "type": "multiple_choice", "question": "למה ענן הדיו השחור עוזר לתמנון לברוח?", "options": ["כי הדיו מדביק את הכריש לרצפה", "כי הדיו הופך את המים לקרח", "כי הוא מסתיר את התמנון ומבלבל את הטורף"], "correctIndex": 2, "hint": "בדוק את המשפט האחרון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s12_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמסביר מה התמנון עושה אם הטורף בכל זאת מגלה אותו.", "options": [], "correctIndex": 0, "hint": "חפש בפסקה השנייה את 'הטריק הנוסף'.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s12_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "מהו הנושא המרכזי של הקטע?", "options": ["הדרכים שבהן התמנון מגן על עצמו בים", "מה התמנונים אוהבים לאכול", "איך בנויות הזרועות של התמנון"], "correctIndex": 0, "hint": "חשוב מה המשותף להסוואה ולענן הדיו.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0}
+    ]
+  },
+  {
+    "id": "story_013",
+    "title": "השלב הבלתי אפשרי",
+    "level": "medium",
+    "topic": "משחקי מחשב וחברות",
+    "preReadingQuestion": "מה אתה עושה כשאתה נתקע במשך הרבה זמן בשלב קשה במשחק?",
+    "vocabulary": [
+      {"word": "מתוסכל", "definition": "מרגיש כעס ואכזבה כי לא מצליח במשהו", "example": "הוא היה מתוסכל כששוב נפסל לפני קו הסיום."},
+      {"word": "אסטרטגיה", "definition": "תוכנית חכמה ומסודרת שנועדה לעזור לנצח או להצליח", "example": "שינינו את האסטרטגיה שלנו ובזכות זה ניצחנו."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "עידן ניסה כבר עשר פעמים לעבור את שלב הדרקון במשחק המחשב האהוב עליו, אבל בכל פעם נפסל באותה נקודה.",
+          "הוא הרגיש מתוסכל מאוד וכמעט זרק את השלט על הספה מרוב עצבים.",
+          "חברו הטוב יובל, שישב לידו, הציע שייקחו הפסקה קצרה לשתות מים ורק אז יסתכלו על המשחק בעיניים חדשות."
+        ],
+        "checkpointQuestion": {"question": "מה הציע יובל לעידן לעשות?", "options": ["להפסיק לשחק לתמיד", "לקחת הפסקה קצרה ואז לנסות שוב ברוגע"], "correctIndex": 1}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "כשחזרו למסך רגועים יותר, יובל שם לב שלדרקון יש הרגל קבוע: הוא תמיד ממצמץ שנייה לפני שהוא יורק אש.",
+          "עידן שינה את האסטרטגיה שלו – במקום לרוץ קדימה בלי לחשוב, הוא חיכה למצמוץ ואז קפץ מעל הלהבה.",
+          "בתוך דקה הופיע על המסך השלט הנוצץ 'ניצחון!', ושני החברים הריעו בשמחה."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s13_q1", "dimension": "literal", "type": "multiple_choice", "question": "איזה סימן גילה יובל אצל הדרקון?", "options": ["שהוא ממצמץ שנייה לפני שהוא יורק אש", "שהוא עוצם עיניים ונרדם", "שהוא שורק לפני שהוא קופץ"], "correctIndex": 0, "hint": "בדוק את המשפט הראשון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s13_q2", "dimension": "vocabulary", "type": "multiple_choice", "question": "מה המשמעות של 'שינה את האסטרטגיה שלו'?", "options": ["החליף את השלט בשלט חדש", "החליף את התוכנית ודרך הפעולה שלו", "כיבה את המסך והלך לישון"], "correctIndex": 1, "hint": "קרא מה עידן עשה אחרת במשפט השני של הפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s13_q3", "dimension": "inference", "type": "multiple_choice", "question": "איך ההפסקה הקצרה עזרה לעידן לנצח?", "options": ["כי הדרקון התעייף בזמן ההפסקה", "כי כשהם היו רגועים הם הצליחו לשים לב לפרטים שפספסו קודם", "כי המשחק נהיה קל יותר אוטומטית"], "correctIndex": 1, "hint": "חשוב מה קרה מיד כשחזרו רגועים למסך.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s13_q4", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמראה איך עידן שינה את דרך המשחק שלו.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1}
+    ]
+  },
+  {
+    "id": "story_014",
+    "title": "המצאת המטוס הראשון",
+    "level": "medium",
+    "topic": "היסטוריה והמצאות",
+    "preReadingQuestion": "ממה לדעתך למדו האנשים הראשונים שניסו לבנות מטוס?",
+    "vocabulary": [
+      {"word": "דאון", "definition": "כלי טיס עם כנפיים וללא מנוע שנע בעזרת הרוח", "example": "האחים רייט בדקו מאות טיסות עם דאון לפני שהוסיפו מנוע."},
+      {"word": "היסטורי", "definition": "אירוע חשוב מאוד שכולם זוכרים אותו במשך דורות", "example": "הנחיתה על הירח הייתה רגע היסטורי."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "במשך אלפי שנים חלמו בני אדם לעוף בשמיים כמו ציפורים, אבל רוב המדענים חשבו שזה בלתי אפשרי.",
+          "שני אחים אמריקאים, אורוויל ווילבור רייט, שהיו בכלל בעלי חנות אופניים, לא האמינו למומחים והחליטו לנסות.",
+          "הם ישבו שעות וצפו בציפורים כדי להבין איך הן מסיטות את הכנפיים שלהן ברוח, ובנו דאון מיוחד לבדיקות."
+        ],
+        "checkpointQuestion": {"question": "במה עסקו האחים רייט לפני שבנו את המטוס?", "options": ["היו להם חנות אופניים", "הם היו טייסי קרב"], "correctIndex": 0}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "בדצמבר 1903, בחוף רוחני בארצות הברית, המריא המטוס הממונע הראשון שלהם ונשאר באוויר למשך שתים עשרה שניות בלבד.",
+          "זה אולי נשמע מעט מאוד היום, אבל באותו רגע היסטורי הוכיחו האחים רייט שבני אדם מסוגלים לטוס.",
+          "בתוך כמה עשרות שנים בלבד, ההמצאה הקטנה שלהם הפכה למטוסי נוסעים ענקיים שחוצים אוקיינוסים."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s14_q1", "dimension": "literal", "type": "multiple_choice", "question": "כמה זמן נמשכה הטיסה הראשונה של האחים רייט?", "options": ["שתים עשרה דקות", "שעה שלמה", "שתים עשרה שניות"], "correctIndex": 2, "hint": "בדוק את המשפט הראשון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s14_q2", "dimension": "inference", "type": "multiple_choice", "question": "מדוע האחים רייט צפו בציפורים במשך שעות?", "options": ["כי הם רצו ללמוד מהטבע איך לשלוט בכנפיים ברוח", "כי הם רצו לאסוף נוצות", "כי לא הייתה להם עבודה בחנות"], "correctIndex": 0, "hint": "קרא את המשפט האחרון בפסקה הראשונה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2},
+      {"id": "s14_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמסביר מה רוב המדענים חשבו על טיסה לפני ההמצאה.", "options": [], "correctIndex": 0, "hint": "חפש במשפט הראשון של הפסקה הראשונה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 0},
+      {"id": "s14_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "מהו המסר המרכזי שאפשר ללמוד מהסיפור של האחים רייט?", "options": ["רק מדענים מפורסמים יכולים להמציא דברים", "סקרנות ואמונה בדרך שלך יכולות להגשים חלומות שנראים בלתי אפשריים", "אופניים עדיפים על מטוסים"], "correctIndex": 1, "hint": "חשוב איך שני בעלי חנות אופניים שינו את העולם.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 1}
+    ]
+  },
+  {
+    "id": "story_015",
+    "title": "התעלומה של הכריך הנעלם",
+    "level": "medium",
+    "topic": "בלשים בבית הספר",
+    "preReadingQuestion": "אם משהו נעלם מהתיק שלך בכיתה, אילו רמזים היית מחפש?",
+    "vocabulary": [
+      {"word": "חשד", "definition": "מחשבה שמישהו מסוים אולי עשה משהו לא בסדר", "example": "בהתחלה היה לי חשד שהרוח פתחה את הדלת."},
+      {"word": "פירורים", "definition": "חתיכות קטנטנות שנופלות מלחם או מעוגייה", "example": "שביל של פירורים הוביל אל פינת המטבח."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "בהפסקת האוכל פתח רועי את התיק שלו וגילה שקופסת האוכל פתוחה והכריך עם החביתה נעלם.",
+          "רועי כמעט התרגז כי היה לו חשד שאחד החברים עשה לו מתיחה לא מצחיקה.",
+          "אבל חברתו תמר עצרה אותו ואמרה: 'לפני שאתה מאשים מישהו, בוא נבדוק את השטח כמו בלשים'."
+        ],
+        "checkpointQuestion": {"question": "מה תמר הציעה לרועי לעשות לפני שהוא מאשים מישהו?", "options": ["לקרוא מיד למנהלת", "לבדוק את השטח ולחפש רמזים כמו בלשים"], "correctIndex": 1}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "על הרצפה ליד התיק הפתוח של רועי מצאה תמר שביל של פירורים שהוביל הישר אל החלון הנמוך של הכיתה.",
+          "כשהם הציצו החוצה לעבר הספסל בחצר, הם ראו עורב אפור ומרוצה שמנקר בהנאה את החצי האחרון של הכריך.",
+          "רועי התנצל בלב על החשד שלו בחברים, ותמר חלקה איתו את החצי השני של הכריך שלה."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s15_q1", "dimension": "literal", "type": "multiple_choice", "question": "מי באמת לקח את הכריך של רועי?", "options": ["חבר מהכיתה", "עורב אפור", "כלב שנכנס לחצר"], "correctIndex": 1, "hint": "קרא את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s15_q2", "dimension": "inference", "type": "multiple_choice", "question": "איך העורב הצליח להגיע לתיק של רועי?", "options": ["הוא נכנס דרך החלון הנמוך של הכיתה", "הוא פתח את דלת המנהלת", "רועי שכח את התיק על הספסל"], "correctIndex": 0, "hint": "בדוק לאן הוביל שביל הפירורים בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s15_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמראה שתמר היא חברה טובה ואכפתית.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט האחרון בסיפור.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s15_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "מה הלקח החשוב ביותר בסיפור?", "options": ["תמיד כדאי לבדוק את העובדות לפני שמאשימים מישהו", "אסור להביא חביתה לבית הספר", "עורבים אוהבים רק לחם לבן"], "correctIndex": 0, "hint": "חשוב מה היה קורה אם רועי לא היה מקשיב לתמר.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2}
+    ]
+  },
+  {
+    "id": "story_016",
+    "title": "למה לוויתנים שרים?",
+    "level": "medium",
+    "topic": "טבע ובעלי חיים",
+    "preReadingQuestion": "איך לדעתך בעלי חיים באוקיינוס העמוק והחשוך מדברים אחד עם השני?",
+    "vocabulary": [
+      {"word": "תקשורת", "definition": "העברת מסרים, מידע או רגשות בין יצורים", "example": "בעלי חיים משתמשים בקולות ובתנועות לתקשורת."},
+      {"word": "מעמקים", "definition": "החלקים העמוקים ביותר של הים או האוקיינוס", "example": "במעמקים של האוקיינוס חשוך וקר מאוד."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "אם תצללו מתחת למים באוקיינוס עם מיקרופון מיוחד, אולי תשמעו מנגינה מסתורית של שריקות ונהמות עמוקות.",
+          "אלו הם השירים של הלוויתנים, והם דרך התקשורת המרכזית שלהם במעמקים החשוכים של הים.",
+          "מכיוון שקולות עוברים במים הרבה יותר מהר ורחוק מאשר באוויר, שיר של לוויתן יכול להישמע למרחק של מאות קילומטרים."
+        ],
+        "checkpointQuestion": {"question": "איפה קולות עוברים מהר ורחוק יותר?", "options": ["במים", "באוויר"], "correctIndex": 0}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "חוקרי ים גילו שלכל קבוצת לוויתנים יש 'שיר' משלה, ממש כמו שפה או סגנון מוזיקה שונה.",
+          "השירים עוזרים ללוויתנים למצוא אחד את השני בים הענק, לשמור על קשר עם הגורים ולהזהיר מפני סכנה.",
+          "הדבר המדהים ביותר הוא שבכל שנה הלוויתנים משנים קצת את המנגינה, וכך נולדים 'להיטים' חדשים באוקיינוס."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s16_q1", "dimension": "literal", "type": "multiple_choice", "question": "לאיזה מרחק יכול להישמע שיר של לוויתן מתחת למים?", "options": ["עד עשרה מטרים", "מאות קילומטרים", "רק כשהם נוגעים אחד בשני"], "correctIndex": 1, "hint": "בדוק את המשפט האחרון בפסקה הראשונה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2},
+      {"id": "s16_q2", "dimension": "inference", "type": "multiple_choice", "question": "למה לוויתנים צריכים להשתמש בקולות ולא רק בראייה כדי לתקשר?", "options": ["כי במעמקי הים חשוך והאוקיינוס ענק", "כי ללוויתנים אין עיניים", "כי הם שוחים רק בלילה"], "correctIndex": 0, "hint": "קרא את המשפט השני בפסקה הראשונה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 1},
+      {"id": "s16_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמפרט אילו מטרות יש לשירים של הלוויתנים.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s16_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "איזו כותרת נוספת מתאימה לקטע?", "options": ["השפה המוזיקלית של האוקיינוס", "מה הלוויתנים אוכלים בחורף", "איך בונים צוללת"], "correctIndex": 0, "hint": "חשוב מה הנושא שמופיע בשתי הפסקאות.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 1}
+    ]
+  },
+  {
+    "id": "story_017",
+    "title": "הרובוט שלא ידע להפסיד",
+    "level": "medium",
+    "topic": "טכנולוגיה וחברות",
+    "preReadingQuestion": "האם כיף לשחק עם מישהו שכועס בכל פעם שהוא מפסיד?",
+    "vocabulary": [
+      {"word": "מתוכנת", "definition": "מכוון מראש לפעול לפי הוראות קבועות במחשב", "example": "השעון מתוכנת לצלצל כל בוקר בשבע."},
+      {"word": "הגינות", "definition": "התנהגות מכבדת, צודקת וישרה כלפי אחרים", "example": "הגינות בספורט חשובה יותר מהגביע."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "בחוג הרובוטיקה בנתה שירה רובוט קטן בשם 'פיקסל' שהיה מתוכנת לשחק דמקה.",
+          "פיקסל היה חכם מאוד וניצח כמעט תמיד, אבל ביום שבו ניצחה אותו שירה לראשונה, הוא השמיע צפצוף צורם והפיל את כל החיילים מהלוח.",
+          "שירה הבינה ששכחה ללמד אותו איך להתנהג כשהוא לא מנצח."
+        ],
+        "checkpointQuestion": {"question": "מה עשה פיקסל כששירה ניצחה אותו לראשונה?", "options": ["הוא מחא לה כפיים", "הוא צפצף והפיל את החיילים מהלוח"], "correctIndex": 1}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "שירה פתחה את המחשב והוסיפה לפיקסל שורת קוד חדשה של הגינות: בכל הפסד הוא יאמר 'כל הכבוד, למדתי ממך מהלך חדש!'.",
+          "במשחק הבא, כשחבר אחר מהחוג ניצח את פיקסל, הרובוט בירך אותו וכולם צחקו ומחאו כפיים.",
+          "המדריך אמר בחיוך שהלוואי שאפשר היה להתקין את העדכון הזה גם אצל כמה בני אדם."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s17_q1", "dimension": "literal", "type": "multiple_choice", "question": "איזה משחק היה פיקסל מתוכנת לשחק?", "options": ["שחמט", "דמקה", "קלפים"], "correctIndex": 1, "hint": "קרא את המשפט הראשון בסיפור.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 0},
+      {"id": "s17_q2", "dimension": "inference", "type": "multiple_choice", "question": "למה המדריך אמר שהלוואי שאפשר היה להתקין את העדכון הזה אצל בני אדם?", "options": ["כי גם לבני אדם קשה לפעמים להפסיד בכבוד", "כי בני אדם לא יודעים לשחק דמקה", "כי המדריך רצה להיות רובוט"], "correctIndex": 0, "hint": "חשוב איזו תכונה שירה הוסיפה לרובוט.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s17_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמספר איזה עדכון בדיוק הוסיפה שירה לקוד של הרובוט.", "options": [], "correctIndex": 0, "hint": "חפש במשפט הראשון של הפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s17_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "מהו המסר המרכזי של הסיפור?", "options": ["לדעת להפסיד בכבוד וללמוד מזה הופך כל משחק למהנה יותר", "רובוטים תמיד מנצחים בני אדם", "עדיף לא לשחק דמקה בחוג"], "correctIndex": 0, "hint": "שים לב איך כולם הגיבו כשפיקסל הפסיד בכבוד.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1}
+    ]
+  },
+  {
+    "id": "story_018",
+    "title": "הסוד של מגדל אייפל",
+    "level": "medium",
+    "topic": "היסטוריה ומקומות",
+    "preReadingQuestion": "האם ידעת שמבנה ענק ממתכת יכול לשנות את הגובה שלו בהתאם למזג האוויר?",
+    "vocabulary": [
+      {"word": "זמני", "definition": "משהו שנועד להישאר רק לזמן קצר ואז לרדת או להיעלם", "example": "הגשר הקטן היה זמני עד שיבנו כביש חדש."},
+      {"word": "מתרחבת", "definition": "נהיית גדולה או ארוכה יותר", "example": "מתכת מתרחבת מעט כשהיא מתחממת מאוד."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "מגדל אייפל בפריז הוא אחד הסמלים המפורסמים ביותר בעולם, אבל מעטים יודעים שבהתחלה הוא תוכנן להיות מבנה זמני בלבד.",
+          "הוא נבנה בשנת 1889 לכבוד תערוכה עולמית גדולה, והתוכנית הייתה לפרק אותו אחרי עשרים שנה.",
+          "תושבים רבים בפריז אפילו התלוננו בהתחלה שמגדל הברזל הענק נראה להם מוזר ומכוער."
+        ],
+        "checkpointQuestion": {"question": "לכמה זמן תוכנן מגדל אייפל לעמוד בהתחלה?", "options": ["עשרים שנה", "מאתיים שנה"], "correctIndex": 0}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "מה שהציל את המגדל מפירוק היה השימוש בו כאנטנה ענקית לשידורי רדיו חשובים.",
+          "ולמגדל יש גם סוד מדעי מפתיע: בימי קיץ חמים מאוד, המתכת שלו מתחממת ומתרחבת.",
+          "בגלל זה מגדל אייפל גבוה בקיץ בכחמישה עשר סנטימטרים יותר מאשר בחורף הקר!"
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s18_q1", "dimension": "literal", "type": "multiple_choice", "question": "מה הציל בסוף את מגדל אייפל מפירוק?", "options": ["השתמשו בו כאנטנה לשידורי רדיו", "לא היו מספיק פועלים כדי לפרק אותו", "המלך ציווה לשמור עליו"], "correctIndex": 0, "hint": "בדוק את המשפט הראשון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s18_q2", "dimension": "inference", "type": "multiple_choice", "question": "מה קורה לגובה של מגדל אייפל כשהחורף הקר מגיע?", "options": ["הוא מתקצר בכחמישה עשר סנטימטרים", "הוא נהיה גבוה יותר במטר", "הגובה שלו לא משתנה אף פעם"], "correctIndex": 0, "hint": "קרא את שני המשפטים האחרונים בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s18_q3", "dimension": "vocabulary", "type": "multiple_choice", "question": "מה המשמעות של 'מבנה זמני'?", "options": ["מבנה שיש בו שעון ענק", "מבנה שמתוכנן לעמוד רק לתקופה מוגבלת", "מבנה שנבנה מהר מאוד"], "correctIndex": 1, "hint": "ראה מה הייתה התוכנית לגביו במשפט השני.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 1},
+      {"id": "s18_q4", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמספר איך התושבים בפריז הגיבו למגדל כשהוא נבנה.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט האחרון בפסקה הראשונה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2}
+    ]
+  },
+  {
+    "id": "story_019",
+    "title": "שומר היער הצעיר",
+    "level": "medium",
+    "topic": "טבע וסביבה",
+    "preReadingQuestion": "איך מעשה קטן של ילד אחד יכול להשפיע על סביבה שלמה?",
+    "vocabulary": [
+      {"word": "זיהום", "definition": "לכלוך וחומרים מזיקים שפוגעים בטבע, במים או באוויר", "example": "שקיות פלסטיק בים גורמות לזיהום מסוכן."},
+      {"word": "יוזמה", "definition": "רעיון חדש שמישהו מחליט להוציא לפועל בעצמו", "example": "הכיתה ארגנה יוזמה לאיסוף ספרים לתרומה."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "בכל שבת אהב איתן לטייל עם משפחתו בחורשה הקרובה לשכונה, אבל לאחרונה הוא שם לב שהשבילים מלאים בשקיות ובקבוקי פלסטיק.",
+          "הוא הרגיש עצוב כשהבין שהזיהום עלול לפגוע בקיפודים ובציפורים שחיים בין העצים.",
+          "במקום רק להתלונן, החליט איתן להוביל יוזמה ולהזמין את חבריו לכיתה לבוקר של ניקיון משותף."
+        ],
+        "checkpointQuestion": {"question": "למה איתן היה עצוב בגלל הלכלוך בחורשה?", "options": ["כי הוא עלול לפגוע בבעלי החיים שחיים שם", "כי לא היה מקום לחנות את האוטו"], "correctIndex": 0}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "ביום שישי בבוקר הגיעו חמישה עשר ילדים והורים עם כפפות ושקיות אשפה גדולות.",
+          "בתוך שעה אחת הם אספו עשר שקיות מלאות, ותלו בכניסה שלט צבעוני שציירו בעצמם: 'שומרים על הבית של החיות!'.",
+          "שבוע לאחר מכן, כשאיתן חזר לטייל בחורשה, השבילים היו נקיים לגמרי והוא אפילו ראה שני צבים חוצים בבטחה."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s19_q1", "dimension": "literal", "type": "multiple_choice", "question": "כמה שקיות אשפה אספה הקבוצה בתוך שעה?", "options": ["חמש שקיות", "עשר שקיות", "חמישה עשר שקיות"], "correctIndex": 1, "hint": "בדוק את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s19_q2", "dimension": "inference", "type": "multiple_choice", "question": "למה הילדים תלו שלט בכניסה לחורשה אחרי שסיימו לנקות?", "options": ["כדי להזכיר למטיילים הבאים לשמור על הניקיון", "כדי למכור כרטיסים לחורשה", "כדי להפחיד את הציפורים"], "correctIndex": 0, "hint": "קרא מה היה כתוב על השלט בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s19_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמראה שאיתן בחר לפעול במקום רק להתלונן.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט האחרון בפסקה הראשונה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2},
+      {"id": "s19_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "מה הרעיון המרכזי של הסיפור?", "options": ["גם ילד אחד עם יוזמה טובה יכול לעשות שינוי גדול בסביבה", "אי אפשר לנקות חורשה בלי מכונות", "צבים יוצאים החוצה רק ביום שבת"], "correctIndex": 0, "hint": "חשוב איך הכל התחיל ומה הייתה התוצאה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2}
+    ]
+  },
+  {
+    "id": "story_020",
+    "title": "החללית מקרטון",
+    "level": "medium",
+    "topic": "דמיון ויצירה",
+    "preReadingQuestion": "איזה צעצוע או משחק אפשר להכין מקופסת קרטון גדולה?",
+    "vocabulary": [
+      {"word": "דאגה", "definition": "חשש שמשהו לא יצליח או יסתבך", "example": "הייתה לי דאגה שלא נספיק להגיע לרכבת."},
+      {"word": "שיתוף פעולה", "definition": "עבודה משותפת של כמה אנשים יחד למען אותה מטרה", "example": "בזכות שיתוף פעולה סיימנו את הפרויקט מהר."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "לכבוד יום המדע בבית הספר התבקשו התלמידים להכין דגם של כלי תחבורה עתידני.",
+          "דניאל רצה לבנות חללית מקופסת הקרטון של המקרר החדש, אבל הייתה לו דאגה שלא יספיק לצבוע ולגזור הכל לבד.",
+          "השכנה שלו, אלמה, שאוהבת מאוד לצייר, הציעה שהם יחברו כוחות ויבנו יחד את 'חללית השכונה'."
+        ],
+        "checkpointQuestion": {"question": "למה דניאל דאג בהתחלה?", "options": ["שלא הייתה לו קופסת קרטון", "שלא יספיק לבנות ולצבוע הכל לבד"], "correctIndex": 1}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "דניאל תכנן את הכנפיים והדלת הנפתחת, ואלמה ציירה על הקרטון לוח בקרה מלא כפתורים זוהרים וכוכבים.",
+          "ביום התערוכה הילדים האחרים עמדו בתור כדי להיכנס פנימה ולדמיין שהם טסים למאדים.",
+          "המורה העניקה להם תעודת הצטיינות לא רק על היצירתיות, אלא גם על שיתוף הפעולה הנהדר שלהם."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s20_q1", "dimension": "literal", "type": "multiple_choice", "question": "מה היה התפקיד של אלמה בבניית החללית?", "options": ["לתכנן את הדלת הנפתחת", "לצייר את לוח הבקרה והכוכבים", "להביא את הקופסה מהמכולת"], "correctIndex": 1, "hint": "בדוק את המשפט הראשון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s20_q2", "dimension": "inference", "type": "multiple_choice", "question": "איך אנחנו יודעים שהחללית שלהם הצליחה מאוד בתערוכה?", "options": ["כי ילדים עמדו בתור להיכנס אליה והם קיבלו תעודת הצטיינות", "כי היא באמת המריאה לשמיים", "כי הם מכרו אותה בחנות"], "correctIndex": 0, "hint": "קרא את שני המשפטים האחרונים בסיפור.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s20_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמסביר על מה בדיוק קיבלו דניאל ואלמה תעודת הצטיינות.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט האחרון בסיפור.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s20_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "מה היתרון של שיתוף הפעולה בסיפור?", "options": ["כל אחד תרם את הכישרון שלו והתוצאה הייתה טובה יותר", "ככה אפשר לא לעבוד בכלל", "אפשר לבנות רק דברים קטנים"], "correctIndex": 0, "hint": "חשוב מה דניאל יודע לעשות ומה אלמה יודעת לעשות.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0}
+    ]
+  },
+  {
+    "id": "story_021",
+    "title": "היום שבו השעונים הפסיקו לתקתק",
+    "level": "hard",
+    "topic": "דמיון ומדע בדיוני",
+    "preReadingQuestion": "מה היה קורה בבית הספר ובעיר אם פתאום אף שעון בעולם לא היה עובד?",
+    "vocabulary": [
+      {"word": "בהלה", "definition": "פחד פתאומי וחזק שגורם לאנשים להתבלבל", "example": "כשהאור כבה פתאום, נוצרה בהלה קטנה באולם."},
+      {"word": "השתרר", "definition": "נהיה קיים ומורגש בכל המקום", "example": "שקט מוחלט השתרר בכיתה כשהמנהלת נכנסה."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "בבוקר אביבי אחד, בדיוק בשעה תשע, נעצרו בבת אחת כל השעונים בעיר – מהשעון הענק שבכיכר ועד השעונים בטלפונים הניידים.",
+          "בהתחלה נוצרה בהלה קלה: הנהגים לא ידעו אם הם מאחרים, והמורים לא ידעו מתי לצלצל להפסקה.",
+          "אך לאחר שעה קלה, כשאנשים הבינו שאין מה לעשות, השתרר בעיר רוגע מפתיע."
+        ],
+        "checkpointQuestion": {"question": "איך הגיבו התושבים בהתחלה כשהשעונים נעצרו?", "options": ["כולם התחילו לרקוד ברחובות", "נוצרה בהלה קלה כי לא ידעו אם הם מאחרים"], "correctIndex": 1}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "בלי למהר מפגישה לפגישה, אנשים התחילו לעצור ולדבר עם השכנים שלהם ברחוב.",
+          "ילדים שיחקו בגינה עד שהשמש התחילה לשקוע, במקום לבדוק כל רגע מתי צריך לחזור הביתה.",
+          "כשבערב השעונים חזרו פתאום לעבוד, רבים מהתושבים הודו בסתר לבם שהם קצת מתגעגעים ליום שבו הזמן עצר מלכת."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s21_q1", "dimension": "inference", "type": "multiple_choice", "question": "איך הילדים ידעו מתי היום מתקרב לסיומו בלי שעונים?", "options": ["לפי הצלצול של בית הספר", "לפי זה שהשמש התחילה לשקוע", "לפי השעון בכיכר העיר"], "correctIndex": 1, "hint": "קרא את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s21_q2", "dimension": "vocabulary", "type": "multiple_choice", "question": "למה הכוונה בביטוי 'הזמן עצר מלכת' בסוף הסיפור?", "options": ["שהשמש הפסיקה לזוז בשמיים", "שכל המכוניות נעצרו בכביש", "שלא הרגישו לחץ של שעות ודקות"], "correctIndex": 2, "hint": "חשוב איך התושבים הרגישו באותו יום בלי שעונים.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s21_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמראה איך היחסים בין התושבים השתנו לטובה באותו יום.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט הראשון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s21_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "מהו הרעיון המרכזי של הסיפור?", "options": ["לפעמים כדאי להאט את הקצב ולא להיות בלחץ של זמן", "שעונים דיגיטליים מתקלקלים מהר מדי", "אסור להשתמש בטלפונים ניידים בעיר"], "correctIndex": 0, "hint": "חשוב למה התושבים התגעגעו ליום הזה בסוף הסיפור.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2}
+    ]
+  },
+  {
+    "id": "story_022",
+    "title": "איך נמלים בונות עיר שלמה?",
+    "level": "hard",
+    "topic": "טבע ומדע",
+    "preReadingQuestion": "מה לדעתך יש מתחת לאדמה בתוך קן של נמלים?",
+    "vocabulary": [
+      {"word": "מושבה", "definition": "קבוצה גדולה מאוד של בעלי חיים שחיים ופועלים יחד במקום אחד", "example": "במושבת הנמלים יש אלפי פועלות."},
+      {"word": "מבוך", "definition": "רשת מסובכת של שבילים ומעברים שמתחברים זה לזה", "example": "הנמלים חופרות מבוך שלם של מחילות מתחת לקרקע."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "כשאנו רואים תלולית עפר קטנה על המדרכה, קשה להאמין שמתחתיה מסתתרת עיר תת-קרקעית משוכללת.",
+          "מושבת נמלים אחת יכולה להכיל מאות אלפי נמלים, והיא בנויה כמו מבוך של חדרים המחוברים במנהרות.",
+          "לכל חדר בקן יש תפקיד מדויק: יש חדרי מחסן למזון, חדרי טיפול לביצים, ואפילו חדרי אשפה נפרדים לשמירה על ניקיון."
+        ],
+        "checkpointQuestion": {"question": "האם כל החדרים בקן הנמלים משמשים לאותה מטרה?", "options": ["כן, כולם לשינה", "לא, לכל חדר יש תפקיד שונה כמו מזון או ביצים"], "correctIndex": 1}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "הדבר המרשים ביותר הוא שלנמלים אין מנהל שצועק הוראות, ובכל זאת אין אצלן פקקי תנועה.",
+          "הן מתקשרות באמצעות חומרי ריח עדינים שהן משאירות על הקרקע, המסמנים לחברותיהן איפה נמצא אוכל או היכן יש סכנה.",
+          "בזכות העבודה המשותפת, יצור זעיר ששוקל פחות מטיפת מים מסוגל לבנות מבנים עצומים ביחס לגודלו."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s22_q1", "dimension": "literal", "type": "multiple_choice", "question": "כיצד נמלים מסמנות לחברותיהן היכן נמצא מזון?", "options": ["בעזרת חומרי ריח שהן משאירות על הקרקע", "בעזרת שריקות חלשות", "בעזרת אבנים קטנות"], "correctIndex": 0, "hint": "בדוק את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s22_q2", "dimension": "inference", "type": "multiple_choice", "question": "למה לקן הנמלים יש חדרי אשפה נפרדים?", "options": ["כדי לשמור על הניקיון והבריאות של המושבה", "כדי לבלבל אורחים", "כי נגמר להן המקום בחוץ"], "correctIndex": 0, "hint": "קרא את המשפט האחרון בפסקה הראשונה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2},
+      {"id": "s22_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמדגים כמה גדולה ההישגיות של הנמלים למרות גודלן הזעיר.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט האחרון בסיפור.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s22_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "מהו הרעיון המרכזי של הקטע?", "options": ["הסדר, התקשורת ושיתוף הפעולה המרשים של הנמלים", "איך לגרש נמלים מהמטבח", "למה נמלים ישנות בחורף"], "correctIndex": 0, "hint": "חשוב מה מנסה הכותב להראות בשתי הפסקאות.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2}
+    ]
+  },
+  {
+    "id": "story_023",
+    "title": "הצופן של המחברת הכחולה",
+    "level": "hard",
+    "topic": "בלשים ומסתורין",
+    "preReadingQuestion": "אם היית ממציא שפת סתרים עם חבר, איזה חוק פשוט היית קובע?",
+    "vocabulary": [
+      {"word": "צופן", "definition": "שיטת כתיבה סודית שרק מי שמכיר את החוק שלה יכול לקרוא", "example": "הצלחנו לפצח את הצופן תוך עשר דקות."},
+      {"word": "תבנית", "definition": "חוקיות קבועה שחוזרת על עצמה", "example": "כשזיהיתי את התבנית, הבנתי מיד מה המספר הבא."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "בספריית בית הספר מצא נדב פתק קטן שנפל מתוך ספר הרפתקאות ישן, ועליו היו כתובות מילים מוזרות כמו 'בגבג' ו'החולש'.",
+          "בהתחלה חשב נדב שמישהו סתם קשקש אותיות, אבל אז הבחין שבראש הפתק צויר חץ קטן שמצביע שמאלה.",
+          "הוא הבין מיד שמדובר בצופן וניסה לגלות את התבנית שמאחוריו."
+        ],
+        "checkpointQuestion": {"question": "איזה רמז היה מצויר בראש הפתק?", "options": ["ציור של מפתח", "חץ קטן שמצביע שמאלה"], "correctIndex": 1}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "נדב ניסה להחליף כל אות באות שלפניה באלף-בית, אבל זה לא יצר מילים הגיוניות.",
+          "לפתע עלה בו רעיון: מה אם החץ אומר לקרוא כל מילה מהסוף להתחלה? הוא קרא את 'החולש' הפוך וגילה את המילה 'שלוחה'!",
+          "כך פיצח את כל ההודעה שהשאיר תלמיד לפני שנים: 'שלוחה לך ברכה, קורא סקרן – המשך לקרוא ולגלות עולמות'."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s23_q1", "dimension": "literal", "type": "multiple_choice", "question": "מה היה החוק של הצופן בפתק?", "options": ["להחליף כל אות באות שלפניה", "לקרוא כל מילה מהסוף להתחלה", "לדלג על כל אות שנייה"], "correctIndex": 1, "hint": "בדוק את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s23_q2", "dimension": "inference", "type": "multiple_choice", "question": "למה כותב הפתק צייר חץ שמצביע שמאלה?", "options": ["כדי לתת רמז לכיוון ההפוך שבו צריך לקרוא", "כדי להראות איפה נמצאת היציאה מהספרייה", "כי הוא שכח לכתוב את השם שלו"], "correctIndex": 0, "hint": "קשר בין החץ בפסקה הראשונה לפתרון בפסקה השנייה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 1},
+      {"id": "s23_q3", "dimension": "vocabulary", "type": "multiple_choice", "question": "מה הפירוש של המילה 'תבנית' בהקשר של הסיפור?", "options": ["כלי אפייה לעוגה", "חוקיות קבועה שמסבירה איך הצופן עובד", "דף נייר מרובע"], "correctIndex": 1, "hint": "קרא את המשפט האחרון בפסקה הראשונה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2},
+      {"id": "s23_q4", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמראה שנדב לא התייאש כשניסיון הפתרון הראשון שלו נכשל.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט הראשון והשני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0}
+    ]
+  },
+  {
+    "id": "story_024",
+    "title": "הנער שהמציא את כתב הברייל",
+    "level": "hard",
+    "topic": "היסטוריה והשראה",
+    "preReadingQuestion": "איך לדעתך אפשר לקרוא ספר שלם בלי להשתמש בכלל בעיניים?",
+    "vocabulary": [
+      {"word": "בולטות", "definition": "מורמות מעל פני הדף כך שאפשר להרגיש אותן במישוש באצבעות", "example": "בכתב ברייל קוראים בעזרת נקודות בולטות."},
+      {"word": "מהפכה", "definition": "שינוי עמוק וגדול מאוד שמשנה את החיים של רבים", "example": "המצאת האינטרנט יצרה מהפכה בעולם."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "לפני כמאתיים שנה בצרפת, נער סקרן בשם לואי ברייל איבד את ראייתו בעקבות תאונה בילדותו.",
+          "בבית הספר לעיוורים שבו למד, הספרים היו ענקיים וכבדים מאוד, וקריאת עמוד אחד לקחה זמן רב ומתיש.",
+          "לואי חלם על שיטה פשוטה ומהירה שתאפשר לו ולחבריו לקרוא ולכתוב בקלות, ממש כמו כולם."
+        ],
+        "checkpointQuestion": {"question": "מה הייתה הבעיה בספרים שהיו בבית הספר של לואי?", "options": ["הם היו ענקיים, כבדים והקריאה בהם הייתה איטית ומתישה", "לא היו בהם בכלל מילים"], "correctIndex": 0}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "כשהיה בן חמש עשרה בלבד, הוא פיתח מערכת גאונית המבוססת על תא קטן של שש נקודות בולטות על הנייר.",
+          "כל צירוף שונה של נקודות מייצג אות, מספר או סימן פיסוק, ואפשר לקרוא אותן במהירות בעזרת קצות האצבעות.",
+          "המצאתו של הנער הצעיר יצרה מהפכה עולמית, ועד היום 'כתב ברייל' משמש מיליוני אנשים בספרים, במעליות ובשלטים בכל העולם."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s24_q1", "dimension": "literal", "type": "multiple_choice", "question": "בן כמה היה לואי ברייל כשפיתח את השיטה שלו?", "options": ["בן עשר", "בן חמש עשרה", "בן שלושים"], "correctIndex": 1, "hint": "בדוק את המשפט הראשון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s24_q2", "dimension": "inference", "type": "multiple_choice", "question": "למה כתב הברייל נחשב להצלחה גדולה כל כך עד היום?", "options": ["כי הוא פשוט, מהיר ומאפשר עצמאות בקריאה ובכתיבה", "כי הוא עשוי מזהב", "כי אפשר לקרוא אותו רק בצרפת"], "correctIndex": 0, "hint": "קרא את המשפט השני והשלישי בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s24_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמפרט איפה משתמשים בכתב ברייל בעולם כיום.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט האחרון בסיפור.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s24_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "מהו הרעיון המרכזי של הסיפור?", "options": ["גם נער צעיר עם קושי אישי יכול להמציא פתרון שמשנה את העולם", "מעליות הן ההמצאה הכי חשובה", "בצרפת יש בתי ספר ישנים"], "correctIndex": 0, "hint": "חשוב על הגיל של לואי ועל ההשפעה של ההמצאה שלו.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2}
+    ]
+  },
+  {
+    "id": "story_025",
+    "title": "האם יש מים על מאדים?",
+    "level": "hard",
+    "topic": "חלל ומדע",
+    "preReadingQuestion": "למה מדענים מתרגשים כל כך בכל פעם שהם מוצאים סימנים למים בחלל?",
+    "vocabulary": [
+      {"word": "גשושית", "definition": "רכב או רובוט מחקר שנשלח לחלל כדי לצלם ולבדוק כוכבי לכת", "example": "הגשושית שלחה תמונות חדות מפני השטח של מאדים."},
+      {"word": "עדויות", "definition": "הוכחות וסימנים שמראים שמשהו קרה או קיים", "example": "המדענים מצאו עדויות לכך שפעם זרמו שם נהרות."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "כוכב הלכת מאדים נראה היום כמו מדבר אדום, יבש וקפוא, אבל המדענים מאמינים שלפני מיליארדי שנים הוא נראה אחרת לגמרי.",
+          "רכבי מחקר רובוטיים וגשושיות שנוסעים על פני מאדים גילו ערוצים עתיקים שנראים בדיוק כמו נהרות ואגמים שהתייבשו.",
+          "ממצאים אלו הם עדויות חזקות לכך שבעבר הרחוק זרמו מים נוזליים על פני הכוכב."
+        ],
+        "checkpointQuestion": {"question": "מה גילו רכבי המחקר על פני מאדים?", "options": ["ערוצים עתיקים של נהרות ואגמים שהתייבשו", "יערות ירוקים וגשומים"], "correctIndex": 0}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "כיום חלק מהמים עדיין קיימים על מאדים, אבל בעיקר בצורה של קרח קפוא בקטבים ומתחת לפני הקרקע.",
+          "החיפוש אחר מים חשוב כל כך משתי סיבות: איפה שיש מים ייתכן שהיו פעם חיים זעירים, וגם אסטרונאוטים עתידיים יזדקקו למים כדי לשרוד שם.",
+          "אולי בעוד עשרים שנה, הילדים של היום יהיו הראשונים שיצעדו על האדמה האדומה."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s25_q1", "dimension": "literal", "type": "multiple_choice", "question": "באיזו צורה נמצאים כיום רוב המים על מאדים?", "options": ["בנהרות שוצפים", "כקרח קפוא בקטבים ומתחת לקרקע", "בענני גשם כבדים"], "correctIndex": 1, "hint": "בדוק את המשפט הראשון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s25_q2", "dimension": "vocabulary", "type": "multiple_choice", "question": "מה תפקידה של 'גשושית' לפי הקטע?", "options": ["להסיע תיירים לחלל", "לחקור ולבדוק את פני השטח של כוכב הלכת", "לחמם את הקרח במאדים"], "correctIndex": 1, "hint": "קרא את המשפט השני בפסקה הראשונה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 1},
+      {"id": "s25_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמפרט את שתי הסיבות לכך שהחיפוש אחר מים במאדים חשוב כל כך.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s25_q4", "dimension": "inference", "type": "multiple_choice", "question": "למה מציאת מים תקל על אסטרונאוטים בעתיד?", "options": ["כי הם יוכלו להשתמש במים המקומיים במקום לסחוב את הכל מכדור הארץ", "כי הם רוצים לבנות בריכת שחייה", "כי מים גורמים לחללית לטוס מהר יותר"], "correctIndex": 0, "hint": "חשוב למה אסטרונאוטים זקוקים למים כדי לשרוד.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1}
+    ]
+  },
+  {
+    "id": "story_026",
+    "title": "העיירה ששכחה איך לשחק",
+    "level": "hard",
+    "topic": "דמיון וחברה",
+    "preReadingQuestion": "מה היה קורה אם כל האנשים בעולם היו עסוקים רק בעבודה ובמטלות כל היום?",
+    "vocabulary": [
+      {"word": "יעילות", "definition": "עשיית דברים במהירות ובלי לבזבז זמן", "example": "המכונה החדשה עובדת ביעילות רבה."},
+      {"word": "ניצוץ", "definition": "זיק של שמחה, חיים או התלהבות בעיניים", "example": "כשדיבר על המוזיקה, היה לו ניצוץ בעיניים."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "בעיירה אפורה בשם 'מסודרת', החליט ראש העיר שמשחקים הם בזבוז זמן ושכולם צריכים להתמקד רק ביעילות.",
+          "הנדנדות בפארק פורקו, מגרשי הכדורגל הפכו לחניונים, ותוך חודש כולם עבדו מהר יותר – אבל אף אחד כבר לא חייך.",
+          "גם המבוגרים וגם הילדים הרגישו עייפים, והניצוץ בעיניים שלהם כבה לאט לאט."
+        ],
+        "checkpointQuestion": {"question": "מה קרה לתושבי העיירה אחרי שביטלו את המשחקים?", "options": ["הם עבדו מהר יותר אבל איבדו את השמחה", "הם היו מאושרים יותר מתמיד"], "correctIndex": 0}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "בוקר אחד, ילדה קטנה בשם יעל ציירה בגיר צבעוני משחק קלאס פשוט על המדרכה מול בניין העירייה והתחילה לקפוץ.",
+          "בהתחלה האנשים רק הביטו בה בפליאה, אבל אז אופה אחד הצטרף לקפיצה, אחריו מורה, ותוך דקות הכיכר כולה התמלאה בצחוק.",
+          "ראש העיר הציץ מהחלון והבין שמשחק אינו בזבוז זמן – הוא הדלק שממלא את הלב באנרגיה."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s26_q1", "dimension": "literal", "type": "multiple_choice", "question": "איזה משחק ציירה יעל על המדרכה?", "options": ["מחבואים", "קלאס", "תופסת"], "correctIndex": 1, "hint": "קרא את המשפט הראשון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s26_q2", "dimension": "inference", "type": "multiple_choice", "question": "למה גם מבוגרים כמו האופה והמורה הצטרפו ליעל?", "options": ["כי גם הם התגעגעו לצחוק, להנאה ולהפסקה מהעבודה", "כי ראש העיר הכריח אותם", "כי הם רצו ללמוד לספור"], "correctIndex": 0, "hint": "השווה בין מה שהרגישו בפסקה הראשונה למה שקרה בשנייה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2},
+      {"id": "s26_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמספר איזו תובנה חדשה הבין ראש העיר בסוף הסיפור.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט האחרון בסיפור.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s26_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "מהו המסר המרכזי של הסיפור?", "options": ["משחק ושמחה חשובים לא פחות מעבודה וממטלות", "אסור לצייר בגיר על מדרכות", "חניונים עדיפים על גני שעשועים"], "correctIndex": 0, "hint": "קרא שוב את המסקנה של ראש העיר.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2}
+    ]
+  },
+  {
+    "id": "story_027",
+    "title": "איך גשרים לא קורסים?",
+    "level": "hard",
+    "topic": "הנדסה ומדע",
+    "preReadingQuestion": "איזו צורה הנדסית לדעתך היא החזקה ביותר לבנייה – ריבוע או משולש?",
+    "vocabulary": [
+      {"word": "עומס", "definition": "המשקל והלחץ שמופעלים על מבנה מסוים", "example": "הגשר בנוי לשאת עומס של עשרות משאיות."},
+      {"word": "פיזור", "definition": "חלוקה של כוח או משקל לכמה מקומות במקום לנקודה אחת", "example": "פיזור המשקל מונע מהקרש להישבר."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "מדי יום עוברות על גשרים ענקיים אלפי מכוניות ומשאיות כבדות, אבל הגשר נשאר יציב מעל המים או הכביש.",
+          "הסוד של המהנדסים אינו רק בחוזק הברזל והבטון, אלא בחוכמה של פיזור העומס.",
+          "במקום שכל המשקל ילחץ על נקודה אחת באמצע הגשר, המבנה מעביר את הכוח בעדינות אל העמודים והקרקע שבצדדים."
+        ],
+        "checkpointQuestion": {"question": "לאן מעביר גשר מתוכנן היטב את המשקל של המכוניות?", "options": ["לנקודה אחת באמצע", "אל העמודים והקרקע שבצדדים"], "correctIndex": 1}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "אם תתבוננו מקרוב בגשרים רבים, תבחינו שהם מלאים בצורה אחת שחוזרת על עצמה שוב ושוב: המשולש.",
+          "בניגוד לריבוע שיכול להתעקם הצידה כשלוחצים עליו, אי אפשר לשנות את הצורה של משולש בלי לשבור את הצלעות שלו.",
+          "לכן המשולש נחשב למלך ההנדסה, והוא עוזר לגשרים, למנופים ולמגדלים לעמוד זקופים גם ברוחות סוערות."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s27_q1", "dimension": "literal", "type": "multiple_choice", "question": "איזו צורה הנדסית נחשבת ל'מלך ההנדסה' לפי הקטע?", "options": ["עיגול", "ריבוע", "משולש"], "correctIndex": 2, "hint": "בדוק את המשפט האחרון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s27_q2", "dimension": "inference", "type": "multiple_choice", "question": "למה ריבוע פחות חזק ממשולש כשבונים גשר?", "options": ["כי ריבוע יכול להתעקם הצידה כשמופעל עליו לחץ", "כי ריבוע כבד מדי", "כי אי אפשר לצבוע ריבועים"], "correctIndex": 0, "hint": "קרא את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s27_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמסביר איך גשר מונע מכל המשקל ללחוץ על נקודה אחת.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט האחרון בפסקה הראשונה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2},
+      {"id": "s27_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "על מה מסביר הקטע בעיקר?", "options": ["העקרונות ההנדסיים ששומרים על גשרים חזקים ויציבים", "איך נוהגים במשאית על גשר", "איפה נמצא הגשר הארוך בעולם"], "correctIndex": 0, "hint": "חשוב מה המשותף לפיזור העומס ולמשולשים.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 1}
+    ]
+  },
+  {
+    "id": "story_028",
+    "title": "המשחק ששינה את הכללים",
+    "level": "hard",
+    "topic": "ספורט והגינות",
+    "preReadingQuestion": "מה היית עושה אם היית מקבל נקודה במשחק בגלל טעות של השופט?",
+    "vocabulary": [
+      {"word": "מכריעה", "definition": "חשובה מאוד, כזו שקובעת את התוצאה הסופית", "example": "הסל האחרון היה הנקודה המכריעה של המשחק."},
+      {"word": "יושרה", "definition": "התנהגות אמיתית והוגנת גם כשאף אחד לא רואה או כשאפשר להרוויח משקר", "example": "הוא הראה יושרה גדולה כשהודה בטעות שלו."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "בדקות הסיום של גמר טורניר הכדורסל הבית-ספרי, התוצאה הייתה שוויון והמתח באולם היה בשיאו.",
+          "מאור זרק לסל, הכדור קפץ על הטבעת ויצא החוצה, אבל השופט חשב שהכדור נגע בשחקן היריב ונתן למאור זריקה מכריעה נוספת.",
+          "מאור ידע היטב שהשחקן השני בכלל לא נגע בכדור – הוא עצמו היה האחרון שנגע בו."
+        ],
+        "checkpointQuestion": {"question": "איזו טעות עשה השופט במשחק?", "options": ["הוא שכח את המשרוקית", "הוא חשב שהיריב נגע בכדור ונתן למאור זריקה נוספת"], "correctIndex": 1}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "לרגע אחד חלפה בראשו המחשבה לשתוק ולנסות להביא לקבוצה שלו את הגביע.",
+          "אבל מיד הוא ניגש לשופט ואמר בקול ברור: 'הכדור יצא ממני, הכדור שייך לקבוצה השנייה'.",
+          "הקבוצה של מאור אמנם הפסידה בסוף בשתי נקודות, אך בסיום הטקס העניק המנהל למאור גביע מיוחד על יושרה, והקהל כולו עמד ומחא לו כפיים."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s28_q1", "dimension": "literal", "type": "multiple_choice", "question": "מה קרה לתוצאת המשחק בסופו של דבר?", "options": ["הקבוצה של מאור ניצחה", "הקבוצה של מאור הפסידה בשתי נקודות", "המשחק הסתיים בתיקו"], "correctIndex": 1, "hint": "בדוק את המשפט האחרון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s28_q2", "dimension": "inference", "type": "multiple_choice", "question": "למה הקהל כולו עמד ומחא כפיים למאור למרות שקבוצתו הפסידה?", "options": ["כי אנשים מעריכים אומץ והגינות יותר מניצחון לא הוגן", "כי מאור קלע הכי הרבה סלים", "כי הקהל אהד רק את הקבוצה השנייה"], "correctIndex": 0, "hint": "קרא על איזו תכונה קיבל מאור את הגביע המיוחד.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s28_q3", "dimension": "vocabulary", "type": "multiple_choice", "question": "מה הפירוש של המילה 'יושרה' בסיפור?", "options": ["יכולת לרוץ בקו ישר", "להגיד את האמת ולנהוג בהגינות גם כשקשה", "לדעת את כל חוקי הכדורסל"], "correctIndex": 1, "hint": "חשוב מה עשה מאור כשהשופט טעה לטובתו.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s28_q4", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמראה שלמאור לא היה קל להחליט והוא התלבט לרגע.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט הראשון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0}
+    ]
+  },
+  {
+    "id": "story_029",
+    "title": "העיר האבודה מתחת לים",
+    "level": "hard",
+    "topic": "היסטוריה והרפתקאות",
+    "preReadingQuestion": "איך לדעתך עיר שלמה שנבנתה על היבשה יכולה למצוא את עצמה מתחת לים?",
+    "vocabulary": [
+      {"word": "ארכיאולוגים", "definition": "חוקרים שמחפשים וחופרים שרידים עתיקים כדי ללמוד על העבר", "example": "הארכיאולוגים מצאו מטבעות עתיקים בני אלפיים שנה."},
+      {"word": "נמל", "definition": "מקום בחוף הים שבו אוניות עוגנות ופורקות סחורה", "example": "נמל קיסריה היה אחד הנמלים המרשימים בעת העתיקה."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "מול חופי מצרים, עמוק מתחת לגלי הים התיכון, שוכנים שרידים של עיר נמל עתיקה ומרשימה בשם תוניס-הרקליון.",
+          "במשך יותר מאלף שנה חשבו כולם שהעיר הזו היא רק אגדה עתיקה, כי איש לא מצא לה זכר על היבשה.",
+          "בשנת 2000 גילה צוות של ארכיאולוגים ימיים פסלי אבן עצומים, עמודי מקדש ואוניות טרופות ששכבו על קרקעית הים."
+        ],
+        "checkpointQuestion": {"question": "מה חשבו אנשים על העיר תוניס-הרקליון לפני שנת 2000?", "options": ["שהיא רק אגדה ולא הייתה קיימת באמת", "שהיא עיר מודרנית עם שדה תעופה"], "correctIndex": 0}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "החוקרים גילו שהעיר נבנתה על אדמה רכה ובוצית ליד הים, ולאורך השנים רעידות אדמה ושקיעת הקרקע גרמו לה לשקוע לאט אל תוך המים.",
+          "מכיוון שהעיר כוסתה בשכבה עבה של חול מתחת לים, רבים מהפסלים והמטבעות השתמרו במצב מדהים.",
+          "הגילוי הוכיח שלפעמים בתוך אגדות ישנות מסתתר גרעין גדול של אמת היסטורית."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s29_q1", "dimension": "literal", "type": "multiple_choice", "question": "למה שקעה העיר העתיקה אל מתחת לים?", "options": ["בגלל רעידות אדמה ושקיעה של האדמה הרכה", "כי התושבים חפרו יותר מדי מנהרות", "כי ענקים דחפו אותה למים"], "correctIndex": 0, "hint": "קרא את המשפט הראשון בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 0},
+      {"id": "s29_q2", "dimension": "inference", "type": "multiple_choice", "question": "מדוע הממצאים בעיר נשמרו במצב טוב כל כך למרות שעברו מאות שנים?", "options": ["כי שכבת החול שמתחת לים הגנה עליהם", "כי צוללנים ניקו אותם כל שבוע", "כי הם היו עשויים מפלסטיק"], "correctIndex": 0, "hint": "בדוק את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s29_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמפרט מה בדיוק מצאו הארכיאולוגים על קרקעית הים.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט האחרון בפסקה הראשונה.", "evidenceParagraphIndex": 0, "evidenceSentenceIndex": 2},
+      {"id": "s29_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "מה המסקנה המרכזית של הקטע?", "options": ["אגדות עתיקות יכולות לפעמים להתברר כסיפורים אמיתיים", "אסור לבנות ערים ליד הים", "כל האוניות העתיקות טבעו"], "correctIndex": 0, "hint": "קרא את המשפט האחרון בסיפור.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2}
+    ]
+  },
+  {
+    "id": "story_030",
+    "title": "המכונה שקראה מחשבות",
+    "level": "hard",
+    "topic": "מדע בדיוני וערכים",
+    "preReadingQuestion": "אם הייתה לך מכונה שיכולה לקרוא מחשבות של אחרים, האם היית משתמש בה?",
+    "vocabulary": [
+      {"word": "פרטיות", "definition": "הזכות של כל אדם לשמור לעצמו מחשבות ודברים אישיים", "example": "חשוב לכבד את הפרטיות של אחרים ולא לקרוא ביומן שלהם."},
+      {"word": "התחרט", "definition": "הבין שעשה טעות ורצה שלא היה עושה זאת", "example": "הוא התחרט שצעק על אחיו והלך להתנצל."}
+    ],
+    "paragraphs": [
+      {
+        "index": 0,
+        "sentences": [
+          "ליאור בנה במעבדה הביתית שלו קסדה ניסיונית שלטענתו מסוגלת לשמוע את המחשבות של מי שעומד מולו.",
+          "ביום הראשון הוא ניסה אותה על חברו אורי וגילה שאורי מתכנן להכין לו מסיבת הפתעה ליום ההולדת.",
+          "במקום לשמוח, ליאור הרגיש מיד שכל ההתרגשות מהמסיבה נהרסה, והוא גם חש אי נוחות על כך שפגע בפרטיות של חברו."
+        ],
+        "checkpointQuestion": {"question": "איך ליאור הרגיש אחרי שגילה בעזרת הקסדה על מסיבת ההפתעה?", "options": ["שההתרגשות נהרסה ושלא נעים לו שפגע בפרטיות", "שהוא חייב לגלות עוד סודות"], "correctIndex": 0}
+      },
+      {
+        "index": 1,
+        "sentences": [
+          "כשליאור ניסה את הקסדה עוד פעם אחת על אחותו ושמע שהיא סתם כועסת לרגע כי איבדה עיפרון, הוא התחרט לגמרי.",
+          "הוא הבין שמחשבות הן כמו חדר פרטי של כל אדם, ומותר לנו לחשוב דברים בלי שכולם ישמעו אותם.",
+          "ליאור פירק את הקסדה והחליט שהדרך הטובה ביותר להבין אנשים היא פשוט להקשיב למה שהם בוחרים לומר."
+        ],
+        "checkpointQuestion": null
+      }
+    ],
+    "questions": [
+      {"id": "s30_q1", "dimension": "literal", "type": "multiple_choice", "question": "מה עשה ליאור עם הקסדה בסוף הסיפור?", "options": ["מכר אותה לחנות", "פירק אותה", "נתן אותה לאורי"], "correctIndex": 1, "hint": "בדוק את המשפט האחרון בסיפור.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s30_q2", "dimension": "inference", "type": "multiple_choice", "question": "למה ליאור השווה מחשבות ל'חדר פרטי'?", "options": ["כי לכל אדם מגיע מקום אישי משלו שאחרים לא נכנסים אליו בלי רשות", "כי במחשבות יש רהיטים", "כי אי אפשר לדבר בחדר"], "correctIndex": 0, "hint": "קרא את המשפט השני בפסקה השנייה.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 1},
+      {"id": "s30_q3", "dimension": "literal", "type": "highlight_evidence", "question": "בלש הטקסט: לחץ על המשפט שמציג מהי לדעת ליאור הדרך הכי טובה להבין אחרים.", "options": [], "correctIndex": 0, "hint": "חפש את המשפט האחרון בסיפור.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2},
+      {"id": "s30_q4", "dimension": "main_idea", "type": "multiple_choice", "question": "מהו המסר המרכזי של הסיפור?", "options": ["כיבוד פרטיות והקשבה אמיתית חשובים יותר מלדעת סודות של אחרים", "אסור לעשות מסיבות הפתעה", "קסדות מדעיות תמיד מתקלקלות"], "correctIndex": 0, "hint": "חשוב על המסקנה של ליאור בשני המשפטים האחרונים.", "evidenceParagraphIndex": 1, "evidenceSentenceIndex": 2}
+    ]
+  }
+]

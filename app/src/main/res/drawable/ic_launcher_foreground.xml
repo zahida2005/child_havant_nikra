@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Open Cream Book -->
+    <path
+        android:fillColor="#FAF7F2"
+        android:pathData="M28,36 C38,34 48,36 54,41 C60,36 70,34 80,36 L80,72 C70,70 60,72 54,77 C48,72 38,70 28,72 Z" />
+    <path
+        android:strokeColor="#235789"
+        android:strokeWidth="2.2"
+        android:pathData="M54,41 L54,77" />
+    <!-- Golden Detective Magnifying Glass -->
+    <path
+        android:fillColor="#40FFFFFF"
+        android:strokeColor="#F4A21D"
+        android:strokeWidth="5"
+        android:pathData="M58,52 m-13,0 a13,13 0 1,1 26,0 a13,13 0 1,1 -26,0" />
+    <path
+        android:strokeColor="#F4A21D"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:pathData="M68,62 L79,73" />
+</vector>
