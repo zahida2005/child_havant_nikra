@@ -198,7 +198,7 @@ data class UserSettings(
     val fontScale: Float = 1.0f,
     val streakDays: Int = 0,
     val lastCompletedEpochDay: Long = -1L,
-    val geminiModel: String = "gemini-2.5-flash",
+    val geminiModel: String = "gemini-helium",
     val hasGeminiKey: Boolean = false,
     val geminiKeyVerified: Boolean = false
 )

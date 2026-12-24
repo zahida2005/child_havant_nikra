@@ -7,6 +7,7 @@ import com.kids.havantnikra.data.local.StoryAttemptEntity
 import com.kids.havantnikra.data.local.StoryMapper
 import com.kids.havantnikra.data.preferences.UserPreferencesDataStore
 import com.kids.havantnikra.data.remote.GeminiApiService
+import com.kids.havantnikra.data.remote.GeminiConnectionResult
 import com.kids.havantnikra.data.remote.OpenAnswerEvaluation
 import com.kids.havantnikra.domain.model.ComprehensionDimension
 import com.kids.havantnikra.domain.model.DimensionScore
@@ -234,13 +235,16 @@ class ReadingRepository(
     suspend fun getDecryptedGeminiConfig(): Pair<String, String> =
         preferences.getDecryptedGeminiKeyAndModel()
 
-    suspend fun testAndSaveGeminiConfig(apiKey: String, model: String): Result<String> {
+    suspend fun testAndSaveGeminiConfig(apiKey: String, model: String): Result<GeminiConnectionResult> {
         val result = geminiApi.testConnection(apiKey, model)
-        if (result.isSuccess) {
-            preferences.saveGeminiConfig(apiKey, model, verified = true)
+        result.onSuccess { ok ->
+            preferences.saveGeminiConfig(apiKey, ok.resolvedModel, verified = true)
         }
         return result
     }
+
+    suspend fun fetchGeminiModels(apiKey: String): Result<List<String>> =
+        geminiApi.fetchAvailableModels(apiKey)
 
     suspend fun saveGeminiConfigOffline(apiKey: String, model: String) {
         preferences.saveGeminiConfig(apiKey, model, verified = apiKey.isNotBlank())

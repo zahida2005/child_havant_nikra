@@ -106,4 +106,25 @@ class StoriesIntegrityAndLogicTest {
         val fenced = "```json\n{\"status\":\"ok\"}\n```"
         assertEquals("{\"status\":\"ok\"}", GeminiApiService.stripMarkdownFences(fenced))
     }
+
+    @Test
+    fun `gemini api key is sanitized from hidden characters`() {
+        val raw = " \u200F\"AIzaSy abc\n123\u200E\" "
+        assertEquals("AIzaSyabc123", GeminiApiService.sanitizeApiKey(raw))
+    }
+
+    @Test
+    fun `legacy gemini model ids migrate to current models`() {
+        assertEquals("gemini-helium", GeminiApiService.normalizeModelId("gemini-2.5-flash"))
+        assertEquals("gemini-4-hydrogen", GeminiApiService.normalizeModelId("models/Gemini-4-Hydrogen"))
+        assertEquals("gemini-helium", GeminiApiService.normalizeModelId(""))
+    }
+
+    @Test
+    fun `interaction output text is extracted from model_output steps`() {
+        val json = kotlinx.serialization.json.Json.parseToJsonElement(
+            """{"steps":[{"type":"thought"},{"type":"model_output","content":[{"type":"text","text":"שלום"}]}]}"""
+        ) as kotlinx.serialization.json.JsonObject
+        assertEquals("שלום", GeminiApiService.extractInteractionOutputText(json))
+    }
 }

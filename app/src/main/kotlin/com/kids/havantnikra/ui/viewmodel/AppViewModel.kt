@@ -39,7 +39,9 @@ data class HomeUiState(
 
 data class ParentAiUiState(
     val apiKeyInput: String = "",
-    val modelInput: String = "gemini-2.5-flash",
+    val modelInput: String = "gemini-helium",
+    val availableModels: List<String> = emptyList(),
+    val isLoadingModels: Boolean = false,
     val isTestingConnection: Boolean = false,
     val statusMessage: String? = null,
     val isStatusError: Boolean = false,
@@ -212,7 +214,7 @@ class AppViewModel(
     }
 
     fun updateApiKeyInput(value: String) {
-        _parentAiState.value = _parentAiState.value.copy(apiKeyInput = value, statusMessage = null)
+        _parentAiState.value = _parentAiState.value.copy(apiKeyInput = com.kids.havantnikra.data.remote.GeminiApiService.sanitizeApiKey(value), statusMessage = null)
     }
 
     fun updateModelInput(value: String) {
@@ -221,7 +223,7 @@ class AppViewModel(
 
     fun testAndSaveGeminiConnection() {
         val key = _parentAiState.value.apiKeyInput.trim()
-        val model = _parentAiState.value.modelInput.trim().ifBlank { "gemini-2.5-flash" }
+        val model = _parentAiState.value.modelInput.trim().ifBlank { "gemini-helium" }
         if (key.isBlank()) {
             _parentAiState.value = _parentAiState.value.copy(
                 statusMessage = "נא להדביק מפתח Gemini API לפני הבדיקה",
@@ -236,10 +238,11 @@ class AppViewModel(
             )
             val result = repository.testAndSaveGeminiConfig(key, model)
             result.fold(
-                onSuccess = { msg ->
+                onSuccess = { ok ->
                     _parentAiState.value = _parentAiState.value.copy(
                         isTestingConnection = false,
-                        statusMessage = msg,
+                        modelInput = ok.resolvedModel,
+                        statusMessage = ok.message,
                         isStatusError = false
                     )
                 },
@@ -248,6 +251,30 @@ class AppViewModel(
                     _parentAiState.value = _parentAiState.value.copy(
                         isTestingConnection = false,
                         statusMessage = err.message ?: "הבדיקה נכשלה – בדקו חיבור לאינטרנט או תקינות מפתח",
+                        isStatusError = true
+                    )
+                }
+            )
+        }
+    }
+
+    fun loadAvailableGeminiModels() {
+        val key = _parentAiState.value.apiKeyInput
+        viewModelScope.launch {
+            _parentAiState.value = _parentAiState.value.copy(isLoadingModels = true, statusMessage = null)
+            repository.fetchGeminiModels(key).fold(
+                onSuccess = { models ->
+                    _parentAiState.value = _parentAiState.value.copy(
+                        isLoadingModels = false,
+                        availableModels = models,
+                        statusMessage = "נמצאו ${models.size} מודלים זמינים במפתח שלכם",
+                        isStatusError = false
+                    )
+                },
+                onFailure = { err ->
+                    _parentAiState.value = _parentAiState.value.copy(
+                        isLoadingModels = false,
+                        statusMessage = err.message ?: "לא הצלחנו למשוך רשימת מודלים",
                         isStatusError = true
                     )
                 }

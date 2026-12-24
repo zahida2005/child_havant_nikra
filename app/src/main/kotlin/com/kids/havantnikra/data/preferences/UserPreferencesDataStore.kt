@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.kids.havantnikra.data.remote.GeminiApiService
 import com.kids.havantnikra.domain.model.ReadingLevel
 import com.kids.havantnikra.domain.model.UserSettings
 import kotlinx.coroutines.flow.Flow
@@ -40,7 +41,7 @@ class UserPreferencesDataStore(private val context: Context) {
             fontScale = (prefs[Keys.FONT_SCALE] ?: 1.0f).coerceIn(0.85f, 1.55f),
             streakDays = prefs[Keys.STREAK_DAYS] ?: 0,
             lastCompletedEpochDay = prefs[Keys.LAST_COMPLETED_DAY] ?: -1L,
-            geminiModel = prefs[Keys.GEMINI_MODEL]?.takeIf { it.isNotBlank() } ?: "gemini-2.5-flash",
+            geminiModel = GeminiApiService.normalizeModelId(prefs[Keys.GEMINI_MODEL].orEmpty()),
             hasGeminiKey = hasKey,
             geminiKeyVerified = (prefs[Keys.GEMINI_VERIFIED] ?: false) && hasKey
         )
@@ -73,11 +74,11 @@ class UserPreferencesDataStore(private val context: Context) {
     }
 
     suspend fun saveGeminiConfig(apiKey: String, model: String, verified: Boolean) {
-        val trimmedKey = apiKey.trim()
+        val trimmedKey = GeminiApiService.sanitizeApiKey(apiKey)
         val encrypted = if (trimmedKey.isBlank()) "" else ApiKeyCrypto.encrypt(trimmedKey)
         context.dataStore.edit { prefs ->
             prefs[Keys.ENCRYPTED_GEMINI_KEY] = encrypted
-            prefs[Keys.GEMINI_MODEL] = model.trim().ifBlank { "gemini-2.5-flash" }
+            prefs[Keys.GEMINI_MODEL] = GeminiApiService.normalizeModelId(model)
             prefs[Keys.GEMINI_VERIFIED] = verified && encrypted.isNotBlank()
         }
     }
@@ -93,7 +94,7 @@ class UserPreferencesDataStore(private val context: Context) {
         val prefs = context.dataStore.data.first()
         val encrypted = prefs[Keys.ENCRYPTED_GEMINI_KEY].orEmpty()
         val key = ApiKeyCrypto.decrypt(encrypted)
-        val model = prefs[Keys.GEMINI_MODEL]?.takeIf { it.isNotBlank() } ?: "gemini-2.5-flash"
+        val model = GeminiApiService.normalizeModelId(prefs[Keys.GEMINI_MODEL].orEmpty())
         return key to model
     }
 

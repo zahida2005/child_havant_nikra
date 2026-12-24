@@ -59,6 +59,9 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
+import com.kids.havantnikra.data.remote.GeminiApiService
 import com.kids.havantnikra.domain.model.DimensionScore
 import com.kids.havantnikra.ui.theme.SuccessGreen
 import com.kids.havantnikra.ui.util.AppVersionInfo
@@ -73,6 +76,7 @@ fun ParentZoneScreen(
     onLoadGeminiSettings: () -> Unit,
     onApiKeyChange: (String) -> Unit,
     onModelChange: (String) -> Unit,
+    onLoadModels: () -> Unit,
     onTestAndSaveGemini: () -> Unit,
     onClearGeminiKey: () -> Unit,
     onImportJsonUri: (Uri) -> Unit,
@@ -92,7 +96,7 @@ fun ParentZoneScreen(
         }
     }
 
-    val modelPresets = listOf("gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash")
+    val modelPresets = GeminiApiService.RECOMMENDED_MODELS
 
     Scaffold(
         topBar = {
@@ -234,13 +238,33 @@ fun ParentZoneScreen(
                         OutlinedTextField(
                             value = parentState.apiKeyInput,
                             onValueChange = onApiKeyChange,
-                            label = { Text("Gemini API Key (מוצפן מקומית)") },
+                            label = { Text("Gemini API Key") },
                             placeholder = { Text("AIza...") },
-                            singleLine = true,
+                            singleLine = false,
+                            minLines = 2,
+                            maxLines = 4,
+                            textStyle = MaterialTheme.typography.bodyLarge.copy(
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
+                            ),
+                            keyboardOptions = KeyboardOptions(
+                                keyboardType = KeyboardType.Password,
+                                autoCorrectEnabled = false
+                            ),
                             visualTransformation = if (showApiKeyPlain) {
                                 VisualTransformation.None
                             } else {
                                 PasswordVisualTransformation()
+                            },
+                            supportingText = {
+                                val k = parentState.apiKeyInput
+                                val warn = k.isNotEmpty() && (k.length < 30 || !k.startsWith("AIza"))
+                                Text(
+                                    text = if (k.isEmpty()) "הדביקו כאן את המפתח (מתחיל ב-AIza)"
+                                    else "אורך המפתח: ${k.length} תווים" +
+                                        if (warn) " – נראה חסר או לא תקין (בד״כ כ-39 תווים)" else " ✓",
+                                    color = if (warn) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                             },
                             trailingIcon = {
                                 IconButton(onClick = { showApiKeyPlain = !showApiKeyPlain }) {
@@ -265,10 +289,34 @@ fun ParentZoneScreen(
                         ) {
                             modelPresets.forEach { preset ->
                                 FilterChip(
-                                    selected = parentState.modelInput == preset,
-                                    onClick = { onModelChange(preset) },
-                                    label = { Text(preset) }
+                                    selected = parentState.modelInput == preset.id,
+                                    onClick = { onModelChange(preset.id) },
+                                    label = { Text(preset.displayLabel) }
                                 )
+                            }
+                            parentState.availableModels
+                                .filter { id -> modelPresets.none { it.id == id } }
+                                .forEach { id ->
+                                    FilterChip(
+                                        selected = parentState.modelInput == id,
+                                        onClick = { onModelChange(id) },
+                                        label = { Text(id) }
+                                    )
+                                }
+                        }
+
+                        OutlinedButton(
+                            onClick = onLoadModels,
+                            enabled = !parentState.isLoadingModels && !parentState.isTestingConnection,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 46.dp)
+                        ) {
+                            if (parentState.isLoadingModels) {
+                                CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                            } else {
+                                Text("משוך מודלים זמינים מהמפתח")
                             }
                         }
 
@@ -276,7 +324,9 @@ fun ParentZoneScreen(
                             value = parentState.modelInput,
                             onValueChange = onModelChange,
                             label = { Text("שם מודל Gemini") },
-                            singleLine = true,
+                            supportingText = { Text("חינמי: gemini-helium / gemini-4-hydrogen / gemini-3.5-flash-lite. neon ו-carbon בתשלום בלבד.") },
+                            singleLine = false,
+                            maxLines = 2,
                             modifier = Modifier.fillMaxWidth()
                         )
 

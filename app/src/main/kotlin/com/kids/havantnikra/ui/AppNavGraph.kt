@@ -151,6 +151,7 @@ fun AppNavGraph(repository: ReadingRepository) {
                 onApiKeyChange = appViewModel::updateApiKeyInput,
                 onModelChange = appViewModel::updateModelInput,
                 onTestAndSaveGemini = appViewModel::testAndSaveGeminiConnection,
+                onLoadModels = appViewModel::loadAvailableGeminiModels,
                 onClearGeminiKey = appViewModel::clearGeminiApiKey,
                 onImportJsonUri = { uri -> appViewModel.importStoriesFromUri(context, uri) },
                 onBack = { navController.popBackStack() }
