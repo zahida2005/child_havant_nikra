@@ -39,7 +39,7 @@ data class HomeUiState(
 
 data class ParentAiUiState(
     val apiKeyInput: String = "",
-    val modelInput: String = "gemini-helium",
+    val modelInput: String = "gemini-3.5-flash-lite",
     val availableModels: List<String> = emptyList(),
     val isLoadingModels: Boolean = false,
     val isTestingConnection: Boolean = false,
@@ -223,7 +223,7 @@ class AppViewModel(
 
     fun testAndSaveGeminiConnection() {
         val key = _parentAiState.value.apiKeyInput.trim()
-        val model = _parentAiState.value.modelInput.trim().ifBlank { "gemini-helium" }
+        val model = _parentAiState.value.modelInput.trim().ifBlank { "gemini-3.5-flash-lite" }
         if (key.isBlank()) {
             _parentAiState.value = _parentAiState.value.copy(
                 statusMessage = "נא להדביק מפתח Gemini API לפני הבדיקה",

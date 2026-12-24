@@ -258,11 +258,11 @@ fun ParentZoneScreen(
                             },
                             supportingText = {
                                 val k = parentState.apiKeyInput
-                                val warn = k.isNotEmpty() && (k.length < 30 || !k.startsWith("AIza"))
+                                val warn = k.isNotEmpty() && (k.length < 30)
                                 Text(
-                                    text = if (k.isEmpty()) "הדביקו כאן את המפתח (מתחיל ב-AIza)"
+                                    text = if (k.isEmpty()) "הדביקו כאן את המפתח (AIza... או AQ....)"
                                     else "אורך המפתח: ${k.length} תווים" +
-                                        if (warn) " – נראה חסר או לא תקין (בד״כ כ-39 תווים)" else " ✓",
+                                        if (warn) " – נראה קצר מדי" else " ✓",
                                     color = if (warn) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             },

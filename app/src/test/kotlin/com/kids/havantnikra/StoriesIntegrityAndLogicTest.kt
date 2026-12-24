@@ -115,9 +115,9 @@ class StoriesIntegrityAndLogicTest {
 
     @Test
     fun `legacy gemini model ids migrate to current models`() {
-        assertEquals("gemini-helium", GeminiApiService.normalizeModelId("gemini-2.5-flash"))
+        assertEquals("gemini-3.5-flash-lite", GeminiApiService.normalizeModelId("gemini-2.5-flash"))
         assertEquals("gemini-4-hydrogen", GeminiApiService.normalizeModelId("models/Gemini-4-Hydrogen"))
-        assertEquals("gemini-helium", GeminiApiService.normalizeModelId(""))
+        assertEquals("gemini-3.5-flash-lite", GeminiApiService.normalizeModelId(""))
     }
 
     @Test

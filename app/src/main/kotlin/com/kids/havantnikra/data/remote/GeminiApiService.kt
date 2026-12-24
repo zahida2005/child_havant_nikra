@@ -51,7 +51,7 @@ class GeminiApiService {
 
     private val client = OkHttpClient.Builder()
         .connectTimeout(20, TimeUnit.SECONDS)
-        .readTimeout(60, TimeUnit.SECONDS)
+        .readTimeout(40, TimeUnit.SECONDS)
         .writeTimeout(20, TimeUnit.SECONDS)
         .build()
 
@@ -92,12 +92,14 @@ class GeminiApiService {
             .post(body)
             .build()
 
-        return client.newCall(request).execute().use { response ->
+        return try { client.newCall(request).execute().use { response ->
             HttpAttemptOutcome(
                 code = response.code,
                 rawBody = response.body?.string().orEmpty(),
                 isSuccessful = response.isSuccessful
             )
+        } } catch (e: java.io.IOException) {
+            HttpAttemptOutcome(code = 0, rawBody = e.message.orEmpty(), isSuccessful = false)
         }
     }
 
@@ -202,7 +204,8 @@ class GeminiApiService {
                     return@runCatching stripMarkdownFences(text) to candidate
                 }
                 // Only fall back to next model if model was not found (404) or paid-only tier mismatch (403 on paid model)
-                val shouldTryNext = outcome.code == 404 ||
+                val shouldTryNext = outcome.code == 404 || outcome.code == 0 ||
+                    outcome.code == 429 || outcome.code in 500..599 ||
                     (outcome.code == 403 && candidate in PAID_ONLY_MODELS)
                 if (!shouldTryNext) {
                     break
@@ -404,6 +407,8 @@ $storyText
                 "אין הרשאה למפתח זה ($code). בדקו שהמפתח פעיל ב-Google AI Studio$detailSuffix"
             }
             404 -> "המודל '${modelId.ifBlank { "שנבחר" }}' לא נמצא (404). לחצו על 'משוך מודלים זמינים מהמפתח' כדי לבחור מודל פעיל בחשבונכם."
+            0 -> "אין תקשורת עם Gemini (פסק זמן או אין אינטרנט). נסו שוב."
+            500, 502, 503, 504 -> "המודל $modelId עמוס כרגע ($code). נסו שוב בעוד רגע או בחרו מודל אחר."
             429 -> "חריגה ממכסת הבקשות לדקה בחשבון החינמי (429). המתינו כחצי דקה ונסו שוב."
             else -> "שגיאת תקשורת מול Gemini (קוד $code). בדקו חיבור לאינטרנט או תקינות מפתח$detailSuffix"
         }
@@ -411,21 +416,22 @@ $storyText
 
     companion object {
         const val API_REVISION = "2026-05-20"
-        const val DEFAULT_MODEL = "gemini-helium"
+        const val DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
         val RECOMMENDED_MODELS: List<GeminiModelPreset> = listOf(
-            GeminiModelPreset("gemini-helium", "gemini-helium • מומלץ ומהיר"),
-            GeminiModelPreset("gemini-4-hydrogen", "gemini-4-hydrogen • חינמי (Gemini 4)"),
-            GeminiModelPreset("gemini-3.5-flash-lite", "gemini-3.5-flash-lite • קליל וחינמי"),
+            GeminiModelPreset("gemini-3.5-flash-lite", "gemini-3.5-flash-lite • מומלץ, יציב וחינמי"),
+            GeminiModelPreset("gemini-3.1-flash-lite", "gemini-3.1-flash-lite • קליל וחינמי"),
+            GeminiModelPreset("gemini-helium", "gemini-helium • מהיר (לעיתים עמוס)"),
+            GeminiModelPreset("gemini-4-hydrogen", "gemini-4-hydrogen • Gemini 4"),
             GeminiModelPreset("gemini-4-neon", "gemini-4-neon • מתקדם (בתשלום)"),
             GeminiModelPreset("gemini-4-carbon", "gemini-4-carbon • חשיבה עמוקה (בתשלום)")
         )
 
         private val FALLBACK_MODELS = listOf(
-            "gemini-helium",
-            "gemini-4-hydrogen",
             "gemini-3.5-flash-lite",
-            "gemini-3.1-flash-lite"
+            "gemini-3.1-flash-lite",
+            "gemini-helium",
+            "gemini-4-hydrogen"
         )
 
         private val PAID_ONLY_MODELS = setOf(
