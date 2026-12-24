@@ -23,10 +23,18 @@ private val LightColors = lightColorScheme(
     onTertiaryContainer = Color(0xFF0A3822),
     background = SoftAppBackground,
     onBackground = ReadingInkColor,
-    surface = Color.White,
+    surface = ReadingCardSurface,
+    surfaceBright = Color(0xFFF6F0E1),
+    surfaceDim = Color(0xFFDDD5C2),
+    surfaceContainerLowest = Color(0xFFF6F0E1),
+    surfaceContainerLow = Color(0xFFF2EBDA),
+    surfaceContainer = Color(0xFFEFE8D6),
+    surfaceContainerHigh = Color(0xFFEAE2CF),
+    surfaceContainerHighest = Color(0xFFE5DCC8),
+    outlineVariant = Color(0xFFC9BEA5),
     onSurface = ReadingInkColor,
-    surfaceVariant = Color(0xFFECE8DF),
-    onSurfaceVariant = Color(0xFF47505D)
+    surfaceVariant = Color(0xFFE4DBC6),
+    onSurfaceVariant = Color(0xFF2A3340)
 )
 
 @Composable

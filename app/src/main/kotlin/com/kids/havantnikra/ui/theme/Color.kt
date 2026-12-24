@@ -3,9 +3,9 @@ package com.kids.havantnikra.ui.theme
 import androidx.compose.ui.graphics.Color
 
 // Eye-friendly Active Reading palette (#FAF7F2 per specification)
-val ReadingCreamBackground = Color(0xFFFAF7F2)
-val ReadingCardSurface = Color(0xFFFFFFFF)
-val ReadingInkColor = Color(0xFF1B2430)
+val ReadingCreamBackground = Color(0xFFEFE8D8)
+val ReadingCardSurface = Color(0xFFF6F0E1)
+val ReadingInkColor = Color(0xFF0E1620)
 val FocusSentenceHighlight = Color(0xFFFFECB3)
 val HintParagraphHighlight = Color(0xFFFFF3CD)
 
@@ -30,4 +30,4 @@ val LevelMediumBg = Color(0xFFFEF3C7)
 val LevelHardPurple = Color(0xFF6D28D9)
 val LevelHardBg = Color(0xFFEDE9FE)
 
-val SoftAppBackground = Color(0xFFF5F3EE)
+val SoftAppBackground = Color(0xFFEBE4D3)

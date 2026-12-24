@@ -540,7 +540,7 @@ private fun CheckpointQuestionCard(
                 Card(
                     shape = RoundedCornerShape(14.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = if (isCorrectChoice) Color.White else ReadingCardSurface
+                        containerColor = if (isCorrectChoice) SuccessGreenContainer else ReadingCardSurface
                     ),
                     border = if (isCorrectChoice) {
                         BorderStroke(2.dp, SuccessGreen)
