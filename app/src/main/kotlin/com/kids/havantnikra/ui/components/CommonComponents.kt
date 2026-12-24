@@ -4,20 +4,21 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -38,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kids.havantnikra.domain.model.ReadingLevel
 import com.kids.havantnikra.domain.model.VocabularyItem
@@ -49,7 +51,6 @@ import com.kids.havantnikra.ui.theme.LevelHardBg
 import com.kids.havantnikra.ui.theme.LevelHardPurple
 import com.kids.havantnikra.ui.theme.LevelMediumBg
 import com.kids.havantnikra.ui.theme.LevelMediumOrange
-import com.kids.havantnikra.ui.util.AppVersionInfo
 import kotlin.random.Random
 
 @Composable
@@ -68,6 +69,8 @@ fun LevelBadge(level: ReadingLevel, modifier: Modifier = Modifier) {
         Text(
             text = "${level.badgeEmoji} ${level.hebrewLabel}",
             style = MaterialTheme.typography.labelLarge,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
         )
     }
@@ -84,6 +87,8 @@ fun TopicTagChip(tag: String, modifier: Modifier = Modifier) {
         Text(
             text = "#$tag",
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
         )
     }
@@ -102,25 +107,33 @@ fun VocabularyPopupDialog(
         title = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
                     text = "📖 ${item.word}",
-                    style = MaterialTheme.typography.headlineSmall
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.weight(1f)
                 )
-                FilledTonalButton(onClick = { onSpeak("${item.word}. ${item.definition}") }) {
+                FilledTonalButton(
+                    onClick = { onSpeak("${item.word}. ${item.definition}") },
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                        contentDescription = "השמע מילה"
+                        contentDescription = "השמע מילה",
+                        modifier = Modifier.size(18.dp)
                     )
-                    Spacer(Modifier.width(6.dp))
+                    Spacer(Modifier.width(4.dp))
                     Text("השמע")
                 }
             }
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
                 Text(
                     text = item.definition,
                     style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold)
@@ -154,7 +167,7 @@ fun VocabularyPopupDialog(
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(Modifier.width(6.dp))
-                Text(if (isSaved) "שמור באוצר המילים" else "שמור לאוצר המילים")
+                Text(if (isSaved) "שמור במילון" else "שמור למילון השטח")
             }
         },
         dismissButton = {
@@ -170,8 +183,8 @@ fun ParentMathGateDialog(
     onUnlocked: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val factorA by remember { mutableIntStateOf(Random.nextInt(4, 10)) }
-    val factorB by remember { mutableIntStateOf(Random.nextInt(4, 10)) }
+    val factorA by remember { mutableIntStateOf(Random.nextInt(6, 10)) }
+    val factorB by remember { mutableIntStateOf(Random.nextInt(6, 10)) }
     var input by remember { mutableStateOf("") }
     var showError by remember { mutableStateOf(false) }
 
@@ -188,9 +201,12 @@ fun ParentMathGateDialog(
             Text("כניסה לאזור הורים", style = MaterialTheme.typography.headlineSmall)
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 Text(
-                    text = "כדי להיכנס להגדרות ההורים, פתרו את תרגיל הכפל:",
+                    text = "פתרו את התרגיל כדי להיכנס להגדרות ההורים:",
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Text(
@@ -204,7 +220,7 @@ fun ParentMathGateDialog(
                         input = it.filter { ch -> ch.isDigit() }
                         showError = false
                     },
-                    label = { Text("התשובה שלך") },
+                    label = { Text("התשובה") },
                     singleLine = true,
                     isError = showError,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -235,49 +251,6 @@ fun ParentMathGateDialog(
         dismissButton = {
             TextButton(onClick = onDismiss) {
                 Text("ביטול")
-            }
-        }
-    )
-}
-
-@Composable
-fun AboutAppDialog(
-    totalStoriesCount: Int,
-    isAiActive: Boolean,
-    onDismiss: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        icon = {
-            Icon(
-                imageVector = Icons.Default.Info,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary
-            )
-        },
-        title = {
-            Text("אודות ${AppVersionInfo.APP_HEBREW_NAME}", style = MaterialTheme.typography.headlineSmall)
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = "אפליקציה אינטראקטיבית לשיפור הבנת הנקרא בעברית לילדים (גילאי 7–11).",
-                    style = MaterialTheme.typography.bodyMedium
-                )
-                Spacer(Modifier.height(4.dp))
-                Text("👤 יוצר ובעלים (Owner): ${AppVersionInfo.owner}", fontWeight = FontWeight.SemiBold)
-                Text("🏷️ גרסה (Version): ${AppVersionInfo.versionName} (Build ${AppVersionInfo.versionCode})")
-                Text("🔖 תגית שחרור (Git Tag): ${AppVersionInfo.gitTag}")
-                Text("📚 סיפורים זמינים ב-Offline: $totalStoriesCount")
-                Text(
-                    text = if (isAiActive) "✨ מצב: Offline מלא + Gemini AI פעיל" else "📴 מצב: 100% Offline",
-                    fontWeight = FontWeight.SemiBold
-                )
-            }
-        },
-        confirmButton = {
-            Button(onClick = onDismiss) {
-                Text("סגור")
             }
         }
     )

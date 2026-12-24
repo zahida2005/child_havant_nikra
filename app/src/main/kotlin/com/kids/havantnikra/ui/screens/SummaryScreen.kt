@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -26,6 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -42,30 +45,31 @@ fun SummaryScreen(
     result: MissionResult,
     onReturnHome: () -> Unit
 ) {
-    val displayName = childName.ifBlank { "בלש אלוף" }
+    val displayName = childName.ifBlank { "חוקר אלוף" }
 
     Scaffold { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
+                .navigationBarsPadding()
                 .verticalScroll(rememberScrollState())
-                .padding(24.dp),
+                .padding(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(18.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
-                text = "🎉 המשימה הושלמה!",
-                style = MaterialTheme.typography.headlineLarge
+                text = "🎉 התיק פוצח בהצלחה!",
+                style = MaterialTheme.typography.headlineLarge,
+                textAlign = TextAlign.Center
             )
 
             Text(
-                text = "כל הכבוד $displayName על פיצוח הסיפור \"${result.storyTitle}\"!",
+                text = "עבודה מצוינת $displayName על פיצוח התיק \"${result.storyTitle}\"!",
                 style = MaterialTheme.typography.titleLarge,
                 textAlign = TextAlign.Center
             )
 
-            // Stars Earned Card
             Card(
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(containerColor = AmberStarContainer),
@@ -84,43 +88,39 @@ fun SummaryScreen(
                                 imageVector = Icons.Default.Star,
                                 contentDescription = null,
                                 tint = AmberStar,
-                                modifier = Modifier.size(46.dp)
+                                modifier = Modifier.size(44.dp)
                             )
                         }
                     }
                     Text(
-                        text = "זכית ב-${result.starsEarned} כוכבי בלש!",
-                        style = MaterialTheme.typography.headlineSmall
+                        text = "נוספו ${result.starsEarned} כוכבים לתיק הסוכן!",
+                        style = MaterialTheme.typography.headlineSmall,
+                        textAlign = TextAlign.Center
                     )
                     if (result.bonusAiStar) {
                         Text(
-                            text = "כולל כוכב בונוס על התשובה הפתוחה! ✨",
-                            style = MaterialTheme.typography.bodyLarge
+                            text = "כולל כוכב בונוס על אתגר המחשבה הפתוח! ✨",
+                            style = MaterialTheme.typography.bodyLarge,
+                            textAlign = TextAlign.Center
                         )
                     }
                 }
             }
 
-            // Updated Streak Badge
             Surface(
                 color = CoralContainer,
                 shape = RoundedCornerShape(18.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center,
+                Text(
+                    text = "🔥 רצף חקירות יומי: ${result.newStreakDays} ימים ברצף!",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = CoralStreak,
+                    textAlign = TextAlign.Center,
                     modifier = Modifier.padding(14.dp)
-                ) {
-                    Text(
-                        text = "🔥 רצף קריאה יומי: ${result.newStreakDays} ימים ברצף!",
-                        style = MaterialTheme.typography.titleLarge,
-                        color = CoralStreak
-                    )
-                }
+                )
             }
 
-            // Strongest Dimension Personalized Encouragement
             Card(
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = SuccessGreenContainer),
@@ -131,7 +131,7 @@ fun SummaryScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "🌟 נקודת החוזק שלך במשימה: ${result.strongestDimension.hebrewTitle}",
+                        text = "🌟 היכולת הבולטת שלך בתיק: ${result.strongestDimension.hebrewTitle}",
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
                     )
                     Text(
@@ -141,7 +141,6 @@ fun SummaryScreen(
                 }
             }
 
-            // Per-Dimension Breakdown
             if (result.dimensionScores.isNotEmpty()) {
                 Card(
                     shape = RoundedCornerShape(20.dp),
@@ -153,16 +152,20 @@ fun SummaryScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Text(
-                            text = "סיכום לפי ממדי הבנה:",
+                            text = "פירוט ביצועים לפי מיומנויות:",
                             style = MaterialTheme.typography.titleMedium
                         )
                         result.dimensionScores.forEach { score ->
                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Row(
-                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
-                                    Text(score.dimension.hebrewTitle, fontWeight = FontWeight.SemiBold)
+                                    Text(
+                                        text = score.dimension.hebrewTitle,
+                                        fontWeight = FontWeight.SemiBold,
+                                        modifier = Modifier.weight(1f)
+                                    )
                                     Text("${score.correct}/${score.total} בניסיון ראשון")
                                 }
                                 LinearProgressIndicator(
@@ -170,6 +173,7 @@ fun SummaryScreen(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .height(8.dp)
+                                        .clip(RoundedCornerShape(50))
                                 )
                             }
                         }
@@ -177,16 +181,16 @@ fun SummaryScreen(
                 }
             }
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(4.dp))
 
             Button(
                 onClick = onReturnHome,
                 shape = RoundedCornerShape(18.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(58.dp)
+                    .heightIn(min = 56.dp)
             ) {
-                Text("חזרה למסך הבית 🏠", style = MaterialTheme.typography.titleLarge)
+                Text("חזרה למטה החקירות 🏠", style = MaterialTheme.typography.titleLarge)
             }
         }
     }

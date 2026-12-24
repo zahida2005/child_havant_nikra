@@ -9,7 +9,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -32,12 +33,14 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kids.havantnikra.domain.model.Story
 import com.kids.havantnikra.domain.model.VocabularyItem
@@ -57,7 +60,13 @@ fun PreReadingScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("הכנה לחקירה") },
+                title = {
+                    Text(
+                        text = "תדריך לפני החקירה",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = "חזרה")
@@ -66,15 +75,21 @@ fun PreReadingScreen(
             )
         },
         bottomBar = {
-            Button(
-                onClick = onStartReading,
-                shape = RoundedCornerShape(18.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp)
-                    .height(58.dp)
+            Surface(
+                color = MaterialTheme.colorScheme.background,
+                tonalElevation = 2.dp
             ) {
-                Text("התחל בקריאת הסיפור! 🔍", style = MaterialTheme.typography.titleLarge)
+                Button(
+                    onClick = onStartReading,
+                    shape = RoundedCornerShape(18.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                        .padding(horizontal = 16.dp, vertical = 12.dp)
+                        .heightIn(min = 56.dp)
+                ) {
+                    Text("צא לקריאת התיק! 🔍", style = MaterialTheme.typography.titleLarge)
+                }
             }
         }
     ) { innerPadding ->
@@ -85,15 +100,10 @@ fun PreReadingScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Title & Tags Header
+            // Story Header & Tags
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        LevelBadge(level = story.level)
-                    }
+                    LevelBadge(level = story.level)
                     Text(
                         text = story.title,
                         style = MaterialTheme.typography.headlineMedium
@@ -109,7 +119,7 @@ fun PreReadingScreen(
                 }
             }
 
-            // Warm-up Brain Question
+            // Brain Warm-up Question Card (weight(1f) prevents icon overflow)
             item {
                 Card(
                     shape = RoundedCornerShape(20.dp),
@@ -124,21 +134,19 @@ fun PreReadingScreen(
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween,
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    imageVector = Icons.Default.Lightbulb,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary
-                                )
-                                Spacer(Modifier.width(8.dp))
-                                Text(
-                                    text = "שאלת פתיחה לחימום המוח",
-                                    style = MaterialTheme.typography.titleLarge
-                                )
-                            }
+                            Icon(
+                                imageVector = Icons.Default.Lightbulb,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = "שאלת מחשבה לפתיחה",
+                                style = MaterialTheme.typography.titleLarge,
+                                modifier = Modifier.weight(1f)
+                            )
                             IconButton(onClick = { onSpeak(story.preReadingQuestion) }) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.VolumeUp,
@@ -154,11 +162,11 @@ fun PreReadingScreen(
                 }
             }
 
-            // Vocabulary Cards Section
+            // Key Vocabulary Preview Cards (FlowRow prevents horizontal button clipping)
             if (story.vocabulary.isNotEmpty()) {
                 item {
                     Text(
-                        text = "📖 מילים שכדאי להכיר לפני שמתחילים:",
+                        text = "📖 מילות מפתח בתיק הזה:",
                         style = MaterialTheme.typography.titleLarge
                     )
                 }
@@ -175,11 +183,11 @@ fun PreReadingScreen(
                     ) {
                         Column(
                             modifier = Modifier.padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
+                            FlowRow(
                                 horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Text(
@@ -189,7 +197,8 @@ fun PreReadingScreen(
                                 )
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     FilledTonalButton(
-                                        onClick = { onSpeak("${vocab.word}. ${vocab.definition}") }
+                                        onClick = { onSpeak("${vocab.word}. ${vocab.definition}") },
+                                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                                     ) {
                                         Icon(
                                             imageVector = Icons.AutoMirrored.Filled.VolumeUp,
@@ -200,7 +209,8 @@ fun PreReadingScreen(
                                         Text("השמע")
                                     }
                                     OutlinedButton(
-                                        onClick = { if (!isSaved) onSaveWord(vocab) }
+                                        onClick = { if (!isSaved) onSaveWord(vocab) },
+                                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                                     ) {
                                         Icon(
                                             imageVector = if (isSaved) Icons.Default.Check else Icons.Default.BookmarkAdd,

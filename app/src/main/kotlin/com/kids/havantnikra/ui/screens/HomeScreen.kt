@@ -1,6 +1,7 @@
 package com.kids.havantnikra.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,20 +14,23 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -35,12 +39,13 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SuggestionChip
@@ -56,21 +61,24 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.kids.havantnikra.domain.model.DetectiveRank
 import com.kids.havantnikra.domain.model.ReadingLevel
 import com.kids.havantnikra.domain.model.Story
 import com.kids.havantnikra.domain.model.StoryProgressInfo
-import com.kids.havantnikra.ui.components.AboutAppDialog
 import com.kids.havantnikra.ui.components.LevelBadge
 import com.kids.havantnikra.ui.components.ParentMathGateDialog
 import com.kids.havantnikra.ui.components.TopicTagChip
 import com.kids.havantnikra.ui.theme.AmberStar
-import com.kids.havantnikra.ui.theme.AmberStarContainer
-import com.kids.havantnikra.ui.theme.CoralContainer
-import com.kids.havantnikra.ui.theme.CoralStreak
+import com.kids.havantnikra.ui.theme.DetectiveBlue
+import com.kids.havantnikra.ui.theme.DetectiveBlueDark
 import com.kids.havantnikra.ui.theme.SuccessGreen
-import com.kids.havantnikra.ui.util.AppVersionInfo
+import com.kids.havantnikra.ui.theme.SuccessGreenContainer
 import com.kids.havantnikra.ui.viewmodel.AiStoryCreatorState
 import com.kids.havantnikra.ui.viewmodel.HomeUiState
 
@@ -89,53 +97,36 @@ fun HomeScreen(
     onClearAiError: () -> Unit
 ) {
     var showParentGate by remember { mutableStateOf(false) }
-    var showAboutDialog by remember { mutableStateOf(false) }
     var showAiDialog by remember { mutableStateOf(false) }
 
-    val childDisplayName = uiState.settings.childName.ifBlank { "בלש צעיר" }
+    val childDisplayName = uiState.settings.childName.ifBlank { "חוקר" }
     val isAiEnabled = uiState.settings.geminiKeyVerified
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = "🕵️‍♂️ בלש הקריאה",
-                            style = MaterialTheme.typography.headlineSmall
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Surface(
-                            color = MaterialTheme.colorScheme.primaryContainer,
-                            shape = RoundedCornerShape(50),
-                            modifier = Modifier.clickable { showAboutDialog = true }
-                        ) {
-                            Text(
-                                text = "v${AppVersionInfo.versionName}",
-                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
-                            )
-                        }
-                    }
+                    Text(
+                        text = "🕵️ בלש הקריאה",
+                        style = MaterialTheme.typography.headlineSmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 },
                 actions = {
-                    IconButton(onClick = { showAboutDialog = true }) {
-                        Icon(Icons.Default.Info, contentDescription = "אודות וגרסה")
-                    }
-                    OutlinedButton(
+                    FilledTonalButton(
                         onClick = { showParentGate = true },
                         shape = RoundedCornerShape(14.dp),
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                        modifier = Modifier.padding(end = 8.dp)
+                        modifier = Modifier.padding(end = 10.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Lock,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
                         )
-                        Spacer(Modifier.width(4.dp))
-                        Text("אזור הורים")
+                        Spacer(Modifier.width(5.dp))
+                        Text("הורים", maxLines = 1)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -148,15 +139,14 @@ fun HomeScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Greeting + Detective Rank + Streak + Stars Dashboard Card
+            // 4th-Grade Detective Agent ID & Rank Progression Card
             item {
                 DetectiveHeroCard(
                     childName = childDisplayName,
-                    rankEmoji = uiState.detectiveRank.emoji,
-                    rankTitle = uiState.detectiveRank.title,
+                    rank = uiState.detectiveRank,
                     streakDays = uiState.settings.streakDays,
                     totalStars = uiState.totalStars,
                     completedCount = uiState.progressMap.size,
@@ -165,7 +155,7 @@ fun HomeScreen(
                 )
             }
 
-            // Dynamic AI Story Creator Button (shown ONLY when Gemini API key is verified in Parent Zone)
+            // Dynamic AI Story Creator Button (shown ONLY when Gemini API key is verified)
             if (isAiEnabled) {
                 item {
                     Button(
@@ -179,19 +169,19 @@ fun HomeScreen(
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(58.dp)
+                            .heightIn(min = 56.dp)
                     ) {
                         Icon(Icons.Default.AutoAwesome, contentDescription = null)
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            text = "צור סיפור חדש עם AI ✨",
-                            style = MaterialTheme.typography.titleLarge
+                            text = "צור תיק חקירה חדש עם AI ✨",
+                            style = MaterialTheme.typography.titleMedium
                         )
                     }
                 }
             }
 
-            // "My Vocabulary" Card
+            // Field Dictionary & Flashcards Banner (clipping-safe with weight(1f))
             item {
                 VocabularyBannerCard(
                     savedCount = uiState.savedWords.size,
@@ -199,11 +189,11 @@ fun HomeScreen(
                 )
             }
 
-            // Reading Level Filter Row
+            // Reading Level & Topic Tags Filter Section
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "בחר משימת קריאה (${uiState.filteredStories.size} סיפורים):",
+                        text = "תיקי חקירה פתוחים (${uiState.filteredStories.size}):",
                         style = MaterialTheme.typography.titleLarge
                     )
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -211,7 +201,7 @@ fun HomeScreen(
                             FilterChip(
                                 selected = uiState.selectedLevel == null,
                                 onClick = { onSelectLevel(null) },
-                                label = { Text("הכל (${uiState.allStories.size})") }
+                                label = { Text("כל התיקים (${uiState.allStories.size})") }
                             )
                         }
                         items(ReadingLevel.entries) { level ->
@@ -224,7 +214,6 @@ fun HomeScreen(
                         }
                     }
 
-                    // Topic Tags Filter Row
                     if (uiState.availableTags.isNotEmpty()) {
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(uiState.availableTags) { tag ->
@@ -239,29 +228,13 @@ fun HomeScreen(
                 }
             }
 
-            // Stories List
+            // Case File Story Cards
             items(uiState.filteredStories, key = { it.id }) { story ->
                 StoryListCard(
                     story = story,
                     progress = uiState.progressMap[story.id],
                     onClick = { onOpenStory(story.id) }
                 )
-            }
-
-            // Footer Version & Release Tag info
-            item {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 12.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "${AppVersionInfo.APP_HEBREW_NAME} • גרסה ${AppVersionInfo.versionName} • תגית ${AppVersionInfo.gitTag} • ${AppVersionInfo.owner}",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
             }
         }
     }
@@ -273,14 +246,6 @@ fun HomeScreen(
                 onOpenParentZone()
             },
             onDismiss = { showParentGate = false }
-        )
-    }
-
-    if (showAboutDialog) {
-        AboutAppDialog(
-            totalStoriesCount = uiState.allStories.size,
-            isAiActive = isAiEnabled,
-            onDismiss = { showAboutDialog = false }
         )
     }
 
@@ -303,90 +268,147 @@ fun HomeScreen(
 @Composable
 private fun DetectiveHeroCard(
     childName: String,
-    rankEmoji: String,
-    rankTitle: String,
+    rank: DetectiveRank,
     streakDays: Int,
     totalStars: Int,
     completedCount: Int,
     totalStoriesCount: Int,
     onEditProfile: () -> Unit
 ) {
+    val nextRank = rank.nextRank()
+    val progressToNext = if (nextRank == null) {
+        1f
+    } else {
+        val span = (nextRank.minStars - rank.minStars).coerceAtLeast(1)
+        ((totalStars - rank.minStars).toFloat() / span.toFloat()).coerceIn(0f, 1f)
+    }
+
     Card(
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        shape = RoundedCornerShape(24.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
-            modifier = Modifier.padding(18.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.linearGradient(
+                        colors = listOf(DetectiveBlueDark, DetectiveBlue)
+                    )
+                )
+                .padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "שלום, $childName! 👋",
-                        style = MaterialTheme.typography.headlineSmall
+                        text = "היי $childName, מוכן לחקירה?",
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = Color.White
                     )
+                    Spacer(Modifier.height(2.dp))
                     Text(
-                        text = "דרגת בלש: $rankEmoji $rankTitle • הושלמו $completedCount מתוך $totalStoriesCount",
+                        text = "${rank.emoji} דרגה: ${rank.title} • פוצחו $completedCount מתוך $totalStoriesCount תיקים",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = Color.White.copy(alpha = 0.88f)
                     )
                 }
-                IconButton(onClick = onEditProfile) {
+                IconButton(
+                    onClick = onEditProfile,
+                    colors = IconButtonDefaults.iconButtonColors(
+                        containerColor = Color.White.copy(alpha = 0.16f),
+                        contentColor = Color.White
+                    )
+                ) {
                     Icon(Icons.Default.Edit, contentDescription = "עריכת פרופיל")
                 }
             }
 
+            // XP / Rank Progress Bar tailored for 4th-grade gamification
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                LinearProgressIndicator(
+                    progress = { progressToNext },
+                    color = AmberStar,
+                    trackColor = Color.White.copy(alpha = 0.22f),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(8.dp)
+                        .clip(RoundedCornerShape(50))
+                )
+                Text(
+                    text = if (nextRank != null) {
+                        "עוד ${(nextRank.minStars - totalStars).coerceAtLeast(0)} כוכבים לעלייה לדרגת ${nextRank.title} ${nextRank.emoji}"
+                    } else {
+                        "הגעת לדרגה הגבוהה ביותר בסוכנות! 👑"
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.White.copy(alpha = 0.9f)
+                )
+            }
+
             Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Surface(
-                    color = CoralContainer,
+                    color = Color.White.copy(alpha = 0.15f),
                     shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.weight(1f)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
                     ) {
-                        Text("🔥", style = MaterialTheme.typography.headlineSmall)
+                        Text("🔥", style = MaterialTheme.typography.titleLarge)
                         Spacer(Modifier.width(8.dp))
-                        Column {
+                        Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = "$streakDays ימים",
-                                style = MaterialTheme.typography.titleLarge,
-                                color = CoralStreak
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = Color.White,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
-                            Text("רצף קריאה", style = MaterialTheme.typography.bodyMedium)
+                            Text(
+                                text = "רצף חקירות",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = Color.White.copy(alpha = 0.85f),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                     }
                 }
 
                 Surface(
-                    color = AmberStarContainer,
+                    color = Color.White.copy(alpha = 0.15f),
                     shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.weight(1f)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
                     ) {
-                        Text("⭐", style = MaterialTheme.typography.headlineSmall)
+                        Text("⭐", style = MaterialTheme.typography.titleLarge)
                         Spacer(Modifier.width(8.dp))
-                        Column {
+                        Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = "$totalStars כוכבים",
-                                style = MaterialTheme.typography.titleLarge
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = Color.White,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
-                            Text("ניקוד מצטבר", style = MaterialTheme.typography.bodyMedium)
+                            Text(
+                                text = "ניקוד מצטבר",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = Color.White.copy(alpha = 0.85f),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                     }
                 }
@@ -401,7 +423,7 @@ private fun VocabularyBannerCard(
     onClick: () -> Unit
 ) {
     Card(
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.secondaryContainer
         ),
@@ -411,37 +433,38 @@ private fun VocabularyBannerCard(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)
+                .padding(horizontal = 16.dp, vertical = 14.dp)
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.MenuBook,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                    modifier = Modifier.size(30.dp)
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.size(28.dp)
+            )
+            Spacer(Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "מילון השטח וכרטיסיות ($savedCount)",
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                 )
-                Spacer(Modifier.width(12.dp))
-                Column {
-                    Text(
-                        text = "אוצר המילים שלי",
-                        style = MaterialTheme.typography.titleLarge
-                    )
-                    Text(
-                        text = if (savedCount == 0) {
-                            "שמור מילים חדשות מתוך הסיפורים ותרגל בכרטיסיות!"
-                        } else {
-                            "$savedCount מילים שמורות • לחץ לתרגול בכרטיסיות והשמעה"
-                        },
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
+                Text(
+                    text = if (savedCount == 0) {
+                        "שמור מילים חדשות מהסיפורים ותרגל אותן בכרטיסיות"
+                    } else {
+                        "לחץ לחזרה מהירה בכרטיסיות מתהפכות והשמעה קולית"
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f)
+                )
             }
-            FilledTonalButton(onClick = onClick) {
-                Text("פתיחה")
-            }
+            Spacer(Modifier.width(8.dp))
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                contentDescription = "פתיחה",
+                tint = MaterialTheme.colorScheme.onSecondaryContainer
+            )
         }
     }
 }
@@ -454,16 +477,22 @@ private fun StoryListCard(
     onClick: () -> Unit
 ) {
     val isCompleted = progress != null
+    val caseLabel = remember(story.id) {
+        val digits = story.id.filter { it.isDigit() }
+        if (digits.isNotEmpty()) "תיק #${digits.takeLast(2)}" else "תיק מיוחד"
+    }
+
     Card(
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ),
         border = if (isCompleted) {
-            BorderStroke(1.5.dp, SuccessGreen.copy(alpha = 0.6f))
+            BorderStroke(1.5.dp, SuccessGreen.copy(alpha = 0.65f))
         } else {
             BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
         },
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
@@ -472,38 +501,72 @@ private fun StoryListCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
+            FlowRow(
                 horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                LevelBadge(level = story.level)
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Surface(
+                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Text(
+                            text = caseLabel,
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                    }
+                    LevelBadge(level = story.level)
+                }
 
                 if (progress != null) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Default.CheckCircle,
-                            contentDescription = "הושלם",
-                            tint = SuccessGreen,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        repeat(progress.bestStars.coerceIn(1, 4)) {
+                    Surface(
+                        color = SuccessGreenContainer,
+                        shape = RoundedCornerShape(50)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
+                        ) {
                             Icon(
-                                imageVector = Icons.Default.Star,
-                                contentDescription = null,
-                                tint = AmberStar,
-                                modifier = Modifier.size(20.dp)
+                                imageVector = Icons.Default.CheckCircle,
+                                contentDescription = "פוצח",
+                                tint = SuccessGreen,
+                                modifier = Modifier.size(16.dp)
                             )
+                            Spacer(Modifier.width(4.dp))
+                            repeat(progress.bestStars.coerceIn(1, 4)) {
+                                Icon(
+                                    imageVector = Icons.Default.Star,
+                                    contentDescription = null,
+                                    tint = AmberStar,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
                         }
                     }
                 }
             }
 
-            Text(
-                text = story.title,
-                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = story.title,
+                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                    modifier = Modifier.weight(1f)
+                )
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
 
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -528,29 +591,32 @@ private fun AiCreateStoryDialog(
     var topic by remember { mutableStateOf("") }
     var level by remember { mutableStateOf(defaultLevel) }
     val suggestions = listOf(
-        "תעלומה במוזיאון הדינוזאורים",
-        "מסע בחללית לכוכב צדק",
-        "החתול שלמד לדבר עברית",
-        "תחרות רובוטיקה בבית הספר",
-        "אי המטמון הסודי"
+        "תעלומה במוזיאון המדע",
+        "משימת חילוץ בתחנת החלל",
+        "הצופן הסודי בספריית בית הספר",
+        "תחרות הרובוטיקה הארצית",
+        "האי הנעלם בלב האוקיינוס"
     )
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text("✨ יצירת סיפור חדש עם AI", style = MaterialTheme.typography.headlineSmall)
+            Text("✨ יצירת תיק חקירה חדש עם AI", style = MaterialTheme.typography.headlineSmall)
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 Text(
-                    text = "על איזה נושא תרצה לחקור היום? כתוב נושא משלך או בחר רעיון:",
+                    text = "איזה נושא מעניין אותך לחקור? כתוב נושא משלך או בחר רעיון:",
                     style = MaterialTheme.typography.bodyMedium
                 )
                 OutlinedTextField(
                     value = topic,
                     onValueChange = { topic = it },
-                    label = { Text("נושא הסיפור") },
-                    placeholder = { Text("למשל: דולפין שמצא מצפן עתיק") },
+                    label = { Text("נושא החקירה") },
+                    placeholder = { Text("למשל: ארכיאולוגים שמצאו עיר תת-ימית") },
                     enabled = !creatorState.isGenerating,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -566,13 +632,16 @@ private fun AiCreateStoryDialog(
                     }
                 }
 
-                Text("רמת קריאה:", style = MaterialTheme.typography.labelLarge)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("רמת קושי:", style = MaterialTheme.typography.labelLarge)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
                     ReadingLevel.entries.forEach { option ->
                         FilterChip(
                             selected = level == option,
                             onClick = { if (!creatorState.isGenerating) level = option },
-                            label = { Text(option.hebrewLabel) }
+                            label = { Text("${option.badgeEmoji} ${option.hebrewLabel}") }
                         )
                     }
                 }
@@ -583,7 +652,7 @@ private fun AiCreateStoryDialog(
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         CircularProgressIndicator(modifier = Modifier.size(24.dp))
-                        Text("הבלש כותב עבורך סיפור מיוחד...")
+                        Text("מחבר תיק חקירה חדש...")
                     }
                 }
 
@@ -601,7 +670,7 @@ private fun AiCreateStoryDialog(
                 onClick = { onGenerate(topic, level) },
                 enabled = topic.trim().isNotEmpty() && !creatorState.isGenerating
             ) {
-                Text("צור סיפור!")
+                Text("צור תיק!")
             }
         },
         dismissButton = {

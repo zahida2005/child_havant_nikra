@@ -1,14 +1,19 @@
 package com.kids.havantnikra.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,7 +25,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -29,10 +33,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.kids.havantnikra.domain.model.ReadingLevel
-import com.kids.havantnikra.ui.util.AppVersionInfo
+import com.kids.havantnikra.ui.theme.DetectiveBlue
+import com.kids.havantnikra.ui.theme.DetectiveBlueDark
 
 @Composable
 fun OnboardingScreen(
@@ -45,45 +52,51 @@ fun OnboardingScreen(
     var selectedLevel by remember(initialLevel) { mutableStateOf(initialLevel) }
     var showNameHint by remember { mutableStateOf(false) }
 
-    val levelDescriptions = mapOf(
-        ReadingLevel.EASY to "סיפורים קצרים ומהנים עם אוצר מילים ידידותי (מומלץ לכיתות א׳–ב׳)",
-        ReadingLevel.MEDIUM to "הרפתקאות ותעלומות מרתקות עם שאלות חשיבה (מומלץ לכיתות ג׳–ד׳)",
-        ReadingLevel.HARD to "טקסטים עשירים ומאתגרים לבלשי קריאה מנוסים (מומלץ לכיתות ד׳–ה׳)"
-    )
-
     Scaffold { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
+                .navigationBarsPadding()
+                .imePadding()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp, vertical = 28.dp),
+                .padding(horizontal = 20.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(20.dp)
+            verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-            Surface(
-                color = MaterialTheme.colorScheme.primaryContainer,
-                shape = RoundedCornerShape(24.dp)
+            // Sleek 4th-grade Detective Agency Header Card
+            Card(
+                shape = RoundedCornerShape(24.dp),
+                modifier = Modifier.fillMaxWidth()
             ) {
-                Text(
-                    text = "🕵️‍♂️ בלש הקריאה",
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
-                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(
+                            Brush.linearGradient(
+                                listOf(DetectiveBlueDark, DetectiveBlue)
+                            )
+                        )
+                        .padding(22.dp)
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(
+                            text = "🕵️ סוכנות בלשי הקריאה",
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = Color.White
+                        )
+                        Text(
+                            text = if (isEditingExisting) {
+                                "עדכון כרטיס הסוכן שלך"
+                            } else {
+                                "מפענחים טקסטים, אוספים ראיות ופותרים תעלומות"
+                            },
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = Color.White.copy(alpha = 0.9f)
+                        )
+                    }
+                }
             }
-
-            Text(
-                text = if (isEditingExisting) "עריכת פרופיל הבלש" else "ברוכים הבאים למשרד החקירות!",
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-
-            Text(
-                text = "איך קוראים לבלש או לבלשית שלנו, ובאיזו רמה תרצו להתחיל לחקור סיפורים?",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
 
             OutlinedTextField(
                 value = childName,
@@ -91,8 +104,8 @@ fun OnboardingScreen(
                     childName = it
                     showNameHint = false
                 },
-                label = { Text("השם שלי") },
-                placeholder = { Text("למשל: דניאל או נועה") },
+                label = { Text("שם הסוכן / הסוכנת") },
+                placeholder = { Text("למשל: איתי, נועה, עידו...") },
                 singleLine = true,
                 isError = showNameHint,
                 shape = RoundedCornerShape(16.dp),
@@ -100,7 +113,7 @@ fun OnboardingScreen(
             )
             if (showNameHint) {
                 Text(
-                    text = "כתבו את השם שלכם כדי שנוכל להכין לכם תעודת בלש!",
+                    text = "נא להזין שם או כינוי לכרטיס הסוכן",
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodyMedium
                 )
@@ -108,10 +121,10 @@ fun OnboardingScreen(
 
             Column(
                 modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
-                    text = "בחרו רמת קריאה מועדפת:",
+                    text = "בחר את רמת תיקי החקירה המועדפת:",
                     style = MaterialTheme.typography.titleLarge
                 )
 
@@ -140,13 +153,19 @@ fun OnboardingScreen(
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(16.dp)
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(14.dp)
                         ) {
                             RadioButton(
                                 selected = isSelected,
                                 onClick = { selectedLevel = level }
                             )
-                            Column(modifier = Modifier.padding(start = 8.dp)) {
+                            Column(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(start = 8.dp)
+                            ) {
                                 Text(
                                     text = "${level.badgeEmoji} ${level.hebrewLabel}",
                                     style = MaterialTheme.typography.titleLarge.copy(
@@ -154,7 +173,7 @@ fun OnboardingScreen(
                                     )
                                 )
                                 Text(
-                                    text = levelDescriptions[level].orEmpty(),
+                                    text = level.subtitle,
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -164,7 +183,7 @@ fun OnboardingScreen(
                 }
             }
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(4.dp))
 
             Button(
                 onClick = {
@@ -177,19 +196,13 @@ fun OnboardingScreen(
                 shape = RoundedCornerShape(18.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(58.dp)
+                    .heightIn(min = 56.dp)
             ) {
                 Text(
-                    text = if (isEditingExisting) "שמור שינויים" else "בואו נתחיל לחקור! 🔍",
+                    text = if (isEditingExisting) "שמור עדכונים" else "כניסה למטה החקירות 🔍",
                     style = MaterialTheme.typography.titleLarge
                 )
             }
-
-            Text(
-                text = "${AppVersionInfo.APP_HEBREW_NAME} • ${AppVersionInfo.displayVersion}",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
         }
     }
 }

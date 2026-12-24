@@ -11,7 +11,7 @@ plugins {
 val versionPropsFile = rootProject.file("version.properties")
 val versionProps = Properties().apply {
     if (versionPropsFile.exists()) {
-        versionPropsFile.inputStream().use { load(it) }
+        versionPropsFile.reader(Charsets.UTF_8).use { load(it) }
     }
 }
 
@@ -22,7 +22,15 @@ val configuredVersionCode = versionProps.getProperty("VERSION_CODE", "1").toInt(
 val appOwner = versionProps.getProperty("APP_OWNER", "Zahi David")
 val fallbackVersionName = "$major.$minor.$patch"
 
-// Configuration-cache compatible git tag detection
+// Configuration-cache compatible git tag detection (uses exact git tag only when working tree is clean)
+val gitStatusProvider = providers.exec {
+    workingDir = rootProject.projectDir
+    isIgnoreExitValue = true
+    commandLine("git", "status", "--porcelain")
+}
+val isWorkingTreeClean = (gitStatusProvider.result.orNull?.exitValue == 0) &&
+    gitStatusProvider.standardOutput.asText.orNull?.trim().isNullOrEmpty()
+
 val gitTagProvider = providers.exec {
     workingDir = rootProject.projectDir
     isIgnoreExitValue = true
@@ -30,7 +38,7 @@ val gitTagProvider = providers.exec {
 }
 val gitTagExitCode = gitTagProvider.result.orNull?.exitValue ?: -1
 val gitTagStdOut = gitTagProvider.standardOutput.asText.orNull?.trim().orEmpty()
-val activeGitTag = if (gitTagExitCode == 0 && gitTagStdOut.isNotBlank() && !gitTagStdOut.startsWith("fatal:")) {
+val activeGitTag = if (isWorkingTreeClean && gitTagExitCode == 0 && gitTagStdOut.isNotBlank() && !gitTagStdOut.startsWith("fatal:")) {
     gitTagStdOut
 } else {
     fallbackVersionName
@@ -142,7 +150,7 @@ fun registerBumpTask(taskName: String, bumpLevel: String, propsPath: File) {
         val targetLevel = bumpLevel
         doLast {
             val props = Properties().apply {
-                targetFile.inputStream().use { load(it) }
+                targetFile.reader(Charsets.UTF_8).use { load(it) }
             }
             var maj = props.getProperty("VERSION_MAJOR", "1").toInt()
             var min = props.getProperty("VERSION_MINOR", "0").toInt()

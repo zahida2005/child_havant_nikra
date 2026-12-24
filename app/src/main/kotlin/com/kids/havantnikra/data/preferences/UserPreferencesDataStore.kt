@@ -35,7 +35,7 @@ class UserPreferencesDataStore(private val context: Context) {
         val hasKey = encrypted.isNotBlank() && ApiKeyCrypto.decrypt(encrypted).isNotBlank()
         UserSettings(
             childName = prefs[Keys.CHILD_NAME].orEmpty(),
-            preferredLevel = ReadingLevel.fromRaw(prefs[Keys.PREFERRED_LEVEL] ?: "easy"),
+            preferredLevel = ReadingLevel.fromRaw(prefs[Keys.PREFERRED_LEVEL] ?: "medium"),
             onboardingCompleted = prefs[Keys.ONBOARDING_COMPLETED] ?: false,
             fontScale = (prefs[Keys.FONT_SCALE] ?: 1.0f).coerceIn(0.85f, 1.55f),
             streakDays = prefs[Keys.STREAK_DAYS] ?: 0,

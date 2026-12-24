@@ -2,14 +2,19 @@ package com.kids.havantnikra.domain.model
 
 import kotlinx.serialization.Serializable
 
-enum class ReadingLevel(val raw: String, val hebrewLabel: String, val badgeEmoji: String) {
-    EASY("easy", "מתחיל", "🌱"),
-    MEDIUM("medium", "בינוני", "🔍"),
-    HARD("hard", "מתקדם", "🏆");
+enum class ReadingLevel(
+    val raw: String,
+    val hebrewLabel: String,
+    val badgeEmoji: String,
+    val subtitle: String
+) {
+    EASY("easy", "חימום מהיר", "⚡", "חקירה קצרה וזורמת לחימום המוח"),
+    MEDIUM("medium", "בלש בשטח", "🔍", "תעלומות, מדע והרפתקאות ברמה המרכזית"),
+    HARD("hard", "אתגר מומחים", "🏆", "תיקי חקירה מורכבים לחשיבה מעמיקה");
 
     companion object {
         fun fromRaw(raw: String): ReadingLevel =
-            entries.firstOrNull { it.raw.equals(raw.trim(), ignoreCase = true) } ?: EASY
+            entries.firstOrNull { it.raw.equals(raw.trim(), ignoreCase = true) } ?: MEDIUM
     }
 }
 
@@ -20,23 +25,23 @@ enum class ComprehensionDimension(
 ) {
     LITERAL(
         "literal",
-        "איתור מידע גלוי",
-        "עיני נץ של בלש! אתה מוצא פרטים מדויקים בטקסט בקלות!"
+        "איתור עובדות בטקסט",
+        "עין חדה! איתרת את הפרטים והראיות מתוך הטקסט בדיוק מרבי."
     ),
     INFERENCE(
         "inference",
         "הסקת מסקנות",
-        "מוח של חוקר על! אתה יודע לקרוא בין השורות ולהבין רמזים נסתרים!"
+        "חשיבה של חוקר בכיר! חיברת בין הרמזים והבנת גם מה שמסתתר בין השורות."
     ),
     VOCABULARY(
         "vocabulary",
-        "אוצר מילים",
-        "אלוף המילים! אתה מפענח מילים חדשות ומשתמש בהן בחוכמה!"
+        "פיצוח אוצר מילים",
+        "שליטה מעולה בשפה! פיצחת מילים חדשות והבנת את המשמעות שלהן בהקשר."
     ),
     MAIN_IDEA(
         "main_idea",
-        "רעיון מרכזי",
-        "ראייה רחבה! אתה תופס מיד את המסר והרעיון הכי חשוב בסיפור!"
+        "הרעיון המרכזי",
+        "תפיסה מהירה! זיהית מיד את המסר והנקודה החשובה ביותר בסיפור."
     );
 
     companion object {
@@ -56,7 +61,7 @@ enum class QuestionType(val raw: String) {
 }
 
 enum class StorySource(val raw: String, val hebrewTag: String) {
-    BUILTIN("builtin", "ספרייה"),
+    BUILTIN("builtin", "תיק מערכת"),
     IMPORTED("imported", "מיובא"),
     AI("ai", "נוצר ב-AI ✨");
 
@@ -67,11 +72,13 @@ enum class StorySource(val raw: String, val hebrewTag: String) {
 }
 
 enum class DetectiveRank(val minStars: Int, val title: String, val emoji: String) {
-    ROOKIE(0, "בלש מתחיל", "🔎"),
-    JUNIOR(10, "חוקר צעיר", "🕵️"),
-    SENIOR(25, "בלש מומחה", "🎖️"),
-    MASTER(50, "קצין חקירות קריאה", "🏅"),
-    GRAND(80, "רב-בלש הקריאה", "👑");
+    ROOKIE(0, "סוכן מתחיל", "🔎"),
+    JUNIOR(10, "בלש שטח", "🕵️"),
+    SENIOR(25, "חוקר בכיר", "🎖️"),
+    MASTER(50, "ראש צוות חקירה", "🏅"),
+    GRAND(80, "רב-בלש על", "👑");
+
+    fun nextRank(): DetectiveRank? = entries.firstOrNull { it.minStars > this.minStars }
 
     companion object {
         fun forStars(stars: Int): DetectiveRank =
@@ -186,7 +193,7 @@ data class SavedWord(
 
 data class UserSettings(
     val childName: String = "",
-    val preferredLevel: ReadingLevel = ReadingLevel.EASY,
+    val preferredLevel: ReadingLevel = ReadingLevel.MEDIUM,
     val onboardingCompleted: Boolean = false,
     val fontScale: Float = 1.0f,
     val streakDays: Int = 0,

@@ -16,6 +16,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -54,7 +57,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kids.havantnikra.domain.model.QuestionType
 import com.kids.havantnikra.domain.model.Story
@@ -86,10 +91,12 @@ fun QuizScreen(
                 title = {
                     Text(
                         text = if (sessionState.isOnAiBonusQuestion) {
-                            "שאלת בונוס פתוחה ✨"
+                            "אתגר בונוס פתוח ✨"
                         } else {
-                            "משימת הבנה (${sessionState.currentQuestionIndex + 1}/${story.questions.size})"
-                        }
+                            "פיצוח התיק (${sessionState.currentQuestionIndex + 1}/${story.questions.size})"
+                        },
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 },
                 navigationIcon = {
@@ -114,6 +121,8 @@ fun QuizScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
+                    .navigationBarsPadding()
+                    .imePadding()
             )
         } else {
             val question = story.questions.getOrNull(sessionState.currentQuestionIndex) ?: return@Scaffold
@@ -134,6 +143,7 @@ fun QuizScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
+                    .navigationBarsPadding()
             )
         }
     }
@@ -167,25 +177,29 @@ private fun StandardQuestionView(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(8.dp)
+                .clip(RoundedCornerShape(50))
         )
 
-        // Comprehension Dimension Badge
+        // Comprehension Dimension Badge (weight-protected so speaker button never clips)
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier.fillMaxWidth()
         ) {
             Surface(
                 color = MaterialTheme.colorScheme.primaryContainer,
-                shape = RoundedCornerShape(50)
+                shape = RoundedCornerShape(50),
+                modifier = Modifier.weight(1f, fill = false)
             ) {
                 Text(
-                    text = "ממד הבנה: ${question.parsedDimension.hebrewTitle}",
+                    text = question.parsedDimension.hebrewTitle,
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 5.dp)
                 )
             }
+            Spacer(Modifier.weight(1f))
             IconButton(onClick = { onSpeak(question.question) }) {
                 Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "הקרא שאלה")
             }
@@ -211,7 +225,7 @@ private fun StandardQuestionView(
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
-                            text = "משימת בלש הטקסט!",
+                            text = "בלש הטקסט – איתור ראיה",
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -224,7 +238,6 @@ private fun StandardQuestionView(
             }
         }
 
-        // Answer Options (Multiple Choice vs Highlight Evidence Sentence Picker)
         when (question.parsedType) {
             QuestionType.MULTIPLE_CHOICE -> {
                 question.options.forEachIndexed { idx, optionText ->
@@ -249,7 +262,7 @@ private fun StandardQuestionView(
                         Text(
                             text = optionText,
                             style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
-                            modifier = Modifier.padding(18.dp)
+                            modifier = Modifier.padding(16.dp)
                         )
                     }
                 }
@@ -260,7 +273,7 @@ private fun StandardQuestionView(
                     ?: story.paragraphs.firstOrNull()
 
                 Text(
-                    text = "לחץ על המשפט מתוך הפסקה שמוכיח את התשובה:",
+                    text = "סמן את המשפט מתוך הפסקה שמהווה הוכחה לתשובה:",
                     style = MaterialTheme.typography.titleMedium
                 )
 
@@ -304,7 +317,7 @@ private fun StandardQuestionView(
             }
         }
 
-        // Smart Feedback: Correct Answer Celebration
+        // Correct Answer Feedback
         AnimatedVisibility(visible = isCorrect == true) {
             Card(
                 shape = RoundedCornerShape(20.dp),
@@ -324,9 +337,10 @@ private fun StandardQuestionView(
                         )
                         Spacer(Modifier.width(10.dp))
                         Text(
-                            text = "פיצחת את הרמז! כל הכבוד בלש! 🎉",
+                            text = "פיצוח מדויק! עבודה מעולה 🎯",
                             style = MaterialTheme.typography.titleLarge,
-                            color = SuccessGreen
+                            color = SuccessGreen,
+                            modifier = Modifier.weight(1f)
                         )
                     }
                     Button(
@@ -334,10 +348,10 @@ private fun StandardQuestionView(
                         shape = RoundedCornerShape(16.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(52.dp)
+                            .heightIn(min = 52.dp)
                     ) {
                         Text(
-                            text = if (isLastQuestion) "לסיכום המשימה! 🏆" else "לשאלה הבאה ⬅️",
+                            text = if (isLastQuestion) "לסיכום התיק! 🏆" else "לשאלה הבאה ⬅️",
                             style = MaterialTheme.typography.titleMedium
                         )
                     }
@@ -345,7 +359,7 @@ private fun StandardQuestionView(
             }
         }
 
-        // Smart Feedback: Wrong Answer -> Do NOT reveal answer! Offer "קבל רמז" + highlighted paragraph
+        // Non-revealing Smart Hint Feedback
         AnimatedVisibility(visible = isCorrect == false) {
             Card(
                 shape = RoundedCornerShape(20.dp),
@@ -359,7 +373,7 @@ private fun StandardQuestionView(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
-                        text = "עדיין לא... בלש טוב בודק שוב את הראיות ובוחר מחדש!",
+                        text = "עדיין לא מדויק – בדוק שוב את הראיות בטקסט ונסה אפשרות אחרת.",
                         style = MaterialTheme.typography.titleMedium
                     )
 
@@ -367,7 +381,7 @@ private fun StandardQuestionView(
                         FilledTonalButton(onClick = onRevealHint) {
                             Icon(Icons.Default.Lightbulb, contentDescription = null)
                             Spacer(Modifier.width(6.dp))
-                            Text("קבל רמז 💡")
+                            Text("קבל רמז מהתיק 💡")
                         }
                     }
 
@@ -389,7 +403,7 @@ private fun StandardQuestionView(
                                 verticalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Text(
-                                    text = "📖 מתוך פסקה ${question.evidenceParagraphIndex + 1} בסיפור:",
+                                    text = "📖 מתוך חלק ${question.evidenceParagraphIndex + 1} בסיפור:",
                                     style = MaterialTheme.typography.labelLarge
                                 )
                                 Text(
@@ -454,17 +468,15 @@ private fun AiBonusOpenQuestionView(
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.AutoAwesome, contentDescription = null)
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            text = "בונוס בלש AI (כוכב נוסף!)",
-                            style = MaterialTheme.typography.titleLarge
-                        )
-                    }
+                    Icon(Icons.Default.AutoAwesome, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = "אתגר מחשבה פתוח (כוכב בונוס!)",
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.weight(1f)
+                    )
                     IconButton(onClick = { onSpeak(prompt) }) {
                         Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "השמע שאלה")
                     }
@@ -474,7 +486,7 @@ private fun AiBonusOpenQuestionView(
                     style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold)
                 )
                 Text(
-                    text = "אפשר להקליד או להקליט בקול – שגיאות כתיב בכלל לא משנות, רק ההבנה!",
+                    text = "אפשר להקליד או לדבר למיקרופון – הבדיקה מתייחסת רק לרעיון ולהבנה, בלי קשר לשגיאות כתיב.",
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
@@ -483,8 +495,8 @@ private fun AiBonusOpenQuestionView(
         OutlinedTextField(
             value = answerInput,
             onValueChange = onUpdateInput,
-            label = { Text("התשובה שלי") },
-            placeholder = { Text("כתוב כאן או לחץ על המיקרופון כדי לדבר...") },
+            label = { Text("המסקנה שלי") },
+            placeholder = { Text("כתוב כאן או לחץ על הקלטה קולית...") },
             minLines = 3,
             enabled = !isEvaluating && evaluation == null,
             shape = RoundedCornerShape(16.dp),
@@ -493,7 +505,7 @@ private fun AiBonusOpenQuestionView(
 
         if (evaluation == null) {
             Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 OutlinedButton(
@@ -509,26 +521,30 @@ private fun AiBonusOpenQuestionView(
                             }
                             speechLauncher.launch(intent)
                         }.onFailure {
-                            voiceUnavailableMsg = "זיהוי דיבור אינו זמין במכשיר זה – אפשר להקליד את התשובה."
+                            voiceUnavailableMsg = "זיהוי דיבור אינו זמין במכשיר זה – ניתן להקליד את התשובה."
                         }
                     },
                     enabled = !isEvaluating,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 50.dp)
                 ) {
                     Icon(Icons.Default.Mic, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
-                    Text("דבר בעברית")
+                    Text("הקלטה")
                 }
 
                 Button(
                     onClick = onSubmitToAi,
                     enabled = !isEvaluating && answerInput.trim().isNotEmpty(),
-                    modifier = Modifier.weight(1.2f)
+                    modifier = Modifier
+                        .weight(1.3f)
+                        .heightIn(min = 50.dp)
                 ) {
                     if (isEvaluating) {
                         CircularProgressIndicator(modifier = Modifier.size(20.dp))
                     } else {
-                        Text("בדוק תשובה ✨")
+                        Text("בדיקת תשובה ✨")
                     }
                 }
             }
@@ -553,7 +569,7 @@ private fun AiBonusOpenQuestionView(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
-                        text = if (eval.understood) "🌟 בונוס הבנה הושג!" else "💡 תודה על השיתוף!",
+                        text = if (eval.understood) "🌟 זכית בכוכב בונוס!" else "💡 תודה על המחשבה!",
                         style = MaterialTheme.typography.titleLarge,
                         color = SuccessGreen
                     )
@@ -563,9 +579,9 @@ private fun AiBonusOpenQuestionView(
                         shape = RoundedCornerShape(16.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(54.dp)
+                            .heightIn(min = 54.dp)
                     ) {
-                        Text("לסיכום המשימה! 🏆", style = MaterialTheme.typography.titleMedium)
+                        Text("לסיכום התיק! 🏆", style = MaterialTheme.typography.titleMedium)
                     }
                 }
             }
@@ -576,7 +592,7 @@ private fun AiBonusOpenQuestionView(
                 onClick = { onFinish(false) },
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             ) {
-                Text("דלג ועבור לסיכום המשימה")
+                Text("דלג לסיכום התיק")
             }
         }
     }

@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -30,8 +32,9 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -49,9 +52,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kids.havantnikra.domain.model.DimensionScore
 import com.kids.havantnikra.ui.theme.SuccessGreen
@@ -91,7 +97,13 @@ fun ParentZoneScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("אזור הורים והגדרות") },
+                title = {
+                    Text(
+                        text = "אזור הורים והגדרות",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = "חזרה")
@@ -103,7 +115,8 @@ fun ParentZoneScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
+                .padding(innerPadding)
+                .navigationBarsPadding(),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
@@ -123,7 +136,7 @@ fun ParentZoneScreen(
                             style = MaterialTheme.typography.titleLarge
                         )
                         Text(
-                            text = "סיפורים שהושלמו: ${homeUiState.progressMap.size} מתוך ${homeUiState.allStories.size} • כוכבים: ${homeUiState.totalStars} • רצף: ${homeUiState.settings.streakDays} ימים",
+                            text = "תיקים שהושלמו: ${homeUiState.progressMap.size} מתוך ${homeUiState.allStories.size} • כוכבים: ${homeUiState.totalStars} • רצף: ${homeUiState.settings.streakDays} ימים",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -137,7 +150,7 @@ fun ParentZoneScreen(
                             val strongest = practiced.maxByOrNull { it.percentage }
                             val needsPractice = practiced.minByOrNull { it.percentage }
                             Text(
-                                text = "חוזקה בולטת: ${strongest?.dimension?.hebrewTitle ?: "-"} (${strongest?.percentage ?: 0}%) • מומלץ לחיזוק: ${needsPractice?.dimension?.hebrewTitle ?: "-"} (${needsPractice?.percentage ?: 0}%)",
+                                text = "נקודת חוזק: ${strongest?.dimension?.hebrewTitle ?: "-"} (${strongest?.percentage ?: 0}%) • מומלץ לתרגול נוסף: ${needsPractice?.dimension?.hebrewTitle ?: "-"} (${needsPractice?.percentage ?: 0}%)",
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -168,7 +181,7 @@ fun ParentZoneScreen(
                             style = MaterialTheme.typography.titleLarge
                         )
                         Text(
-                            text = "ניתן לטעון קובץ JSON מקומי עם סיפורים נוספים באותו מבנה ולמזג אותם ישירות למסד הנתונים של האפליקציה ללא צורך באינטרנט.",
+                            text = "ניתן לטעון קובץ JSON מקומי עם סיפורים נוספים ולמזג אותם ישירות למסד הנתונים של האפליקציה ללא צורך באינטרנט.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -177,7 +190,9 @@ fun ParentZoneScreen(
                                 openDocumentLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
                             },
                             shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
                         ) {
                             Icon(Icons.Default.FileOpen, contentDescription = null)
                             Spacer(Modifier.width(8.dp))
@@ -195,7 +210,7 @@ fun ParentZoneScreen(
                 }
             }
 
-            // 3. Optional Google Gemini AI Settings
+            // 3. Optional Google Gemini AI Settings (stacked buttons prevent narrow-screen text clipping)
             item {
                 Card(
                     shape = RoundedCornerShape(22.dp),
@@ -211,7 +226,7 @@ fun ParentZoneScreen(
                             style = MaterialTheme.typography.titleLarge
                         )
                         Text(
-                            text = "האפליקציה פועלת 100% Offline מהרגע הראשון. הזנת מפתח Gemini API תפתח אוטומטית יצירת סיפורים חדשים, כפתור 'לא הבנתי את הפסקה', ושאלת בונוס פתוחה.",
+                            text = "האפליקציה פועלת 100% Offline מהרגע הראשון. הזנת מפתח Gemini API תפתח יצירת תיקי חקירה חדשים, הסבר פסקאות ושאלת בונוס פתוחה.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -242,7 +257,7 @@ fun ParentZoneScreen(
                             modifier = Modifier.fillMaxWidth()
                         )
 
-                        Text("בחירת מודל (ברירת מחדל: gemini-2.5-flash):", style = MaterialTheme.typography.labelLarge)
+                        Text("בחירת מודל:", style = MaterialTheme.typography.labelLarge)
 
                         FlowRow(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -265,38 +280,37 @@ fun ParentZoneScreen(
                             modifier = Modifier.fillMaxWidth()
                         )
 
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            modifier = Modifier.fillMaxWidth()
+                        Button(
+                            onClick = onTestAndSaveGemini,
+                            enabled = !parentState.isTestingConnection,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 50.dp)
                         ) {
-                            Button(
-                                onClick = onTestAndSaveGemini,
-                                enabled = !parentState.isTestingConnection,
-                                shape = RoundedCornerShape(14.dp),
-                                modifier = Modifier.weight(1.3f)
-                            ) {
-                                if (parentState.isTestingConnection) {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.size(18.dp),
-                                        strokeWidth = 2.dp
-                                    )
-                                } else {
-                                    Icon(Icons.Default.CloudDone, contentDescription = null)
-                                    Spacer(Modifier.width(6.dp))
-                                    Text("בדוק חיבור ושמור")
-                                }
+                            if (parentState.isTestingConnection) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(18.dp),
+                                    strokeWidth = 2.dp
+                                )
+                            } else {
+                                Icon(Icons.Default.CloudDone, contentDescription = null)
+                                Spacer(Modifier.width(8.dp))
+                                Text("בדוק חיבור ושמור מפתח")
                             }
+                        }
 
-                            OutlinedButton(
-                                onClick = onClearGeminiKey,
-                                enabled = !parentState.isTestingConnection,
-                                shape = RoundedCornerShape(14.dp),
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Icon(Icons.Default.DeleteOutline, contentDescription = null)
-                                Spacer(Modifier.width(4.dp))
-                                Text("נקה מפתח")
-                            }
+                        OutlinedButton(
+                            onClick = onClearGeminiKey,
+                            enabled = !parentState.isTestingConnection,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 46.dp)
+                        ) {
+                            Icon(Icons.Default.DeleteOutline, contentDescription = null)
+                            Spacer(Modifier.width(6.dp))
+                            Text("נקה מפתח וחזור למצב Offline")
                         }
 
                         parentState.statusMessage?.let { msg ->
@@ -310,36 +324,28 @@ fun ParentZoneScreen(
                 }
             }
 
-            // 4. App Version, Tag & Build Metadata Card
+            // 4. Subtle Footer Text with Creator Name (צחי דוד) & Version at the bottom of Parent Zone
             item {
-                Card(
-                    shape = RoundedCornerShape(22.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant
-                    ),
-                    modifier = Modifier.fillMaxWidth()
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 8.dp, bottom = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Column(
-                        modifier = Modifier.padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Text(
-                            text = "ℹ️ אודות וגרסת אפליקציה",
-                            style = MaterialTheme.typography.titleLarge
-                        )
-                        Text("אפליקציה: ${AppVersionInfo.APP_HEBREW_NAME} (${AppVersionInfo.REPOSITORY_NAME})")
-                        Text("בעלים (Owner): ${AppVersionInfo.owner}", fontWeight = FontWeight.SemiBold)
-                        Text("גרסה (Version): ${AppVersionInfo.versionName} (Build ${AppVersionInfo.versionCode})")
-                        Text("תגית (Release Tag): ${AppVersionInfo.gitTag}")
-                        Text(
-                            text = if (homeUiState.settings.geminiKeyVerified) {
-                                "סטטוס חיבור: Offline + Gemini AI (${homeUiState.settings.geminiModel})"
-                            } else {
-                                "סטטוס חיבור: 100% Offline טהור"
-                            },
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
+                    HorizontalDivider(modifier = Modifier.padding(bottom = 6.dp))
+                    Text(
+                        text = "נוצר על ידי ${AppVersionInfo.owner}",
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
+                    )
+                    Text(
+                        text = "${AppVersionInfo.APP_HEBREW_NAME} • גרסה ${AppVersionInfo.versionName}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+                        textAlign = TextAlign.Center
+                    )
                 }
             }
         }
@@ -350,12 +356,13 @@ fun ParentZoneScreen(
 private fun DimensionProgressRow(score: DimensionScore) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(
-            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
                 text = score.dimension.hebrewTitle,
-                style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold)
+                style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
+                modifier = Modifier.weight(1f)
             )
             Text(
                 text = if (score.total == 0) "טרם תורגל" else "${score.percentage}% (${score.correct}/${score.total})",
@@ -367,6 +374,7 @@ private fun DimensionProgressRow(score: DimensionScore) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(10.dp)
+                .clip(RoundedCornerShape(50))
         )
     }
 }

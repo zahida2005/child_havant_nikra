@@ -6,11 +6,17 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -29,8 +35,8 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -44,6 +50,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -51,6 +58,7 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -69,7 +77,7 @@ import com.kids.havantnikra.ui.theme.SuccessGreenContainer
 import com.kids.havantnikra.ui.util.HebrewWordMatcher
 import com.kids.havantnikra.ui.viewmodel.StorySessionUiState
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ActiveReadingScreen(
     story: Story,
@@ -100,8 +108,8 @@ fun ActiveReadingScreen(
     val checkpoint = paragraph.checkpointQuestion
     val isCheckpointSolved = checkpoint == null || paragraphIndex in sessionState.solvedCheckpoints
 
-    val scaledFontSize = (22f * fontScale).sp
-    val scaledLineHeight = (38f * fontScale).sp
+    val scaledFontSize = (21f * fontScale).sp
+    val scaledLineHeight = (36f * fontScale).sp
 
     Scaffold(
         containerColor = ReadingCreamBackground,
@@ -111,11 +119,12 @@ fun ActiveReadingScreen(
                     Column {
                         Text(
                             text = story.title,
-                            style = MaterialTheme.typography.titleMedium,
-                            maxLines = 1
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = "פסקה ${paragraphIndex + 1} מתוך $totalParagraphs",
+                            text = "חלק ${paragraphIndex + 1} מתוך $totalParagraphs",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -140,81 +149,101 @@ fun ActiveReadingScreen(
                 .fillMaxSize()
                 .background(ReadingCreamBackground)
                 .padding(innerPadding)
+                .navigationBarsPadding()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             LinearProgressIndicator(
                 progress = { (paragraphIndex + 1).toFloat() / totalParagraphs.toFloat() },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(8.dp)
+                    .clip(RoundedCornerShape(50))
             )
 
-            // Top Helper Toolbar: Font Size (א+ / א-), Offline TTS, Focus Mode
+            // Responsive Helper Toolbar (FlowRow + compact buttons so nothing EVER clips on narrow screens!)
             Card(
                 shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.cardColors(containerColor = ReadingCardSurface),
                 elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
+                FlowRow(
                     horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp, vertical = 8.dp)
                 ) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        OutlinedButton(onClick = { onAdjustFontScale(0.1f) }) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        OutlinedButton(
+                            onClick = { onAdjustFontScale(0.1f) },
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                            modifier = Modifier.defaultMinSize(minWidth = 44.dp, minHeight = 36.dp)
+                        ) {
                             Text("א+", fontWeight = FontWeight.Bold)
                         }
-                        OutlinedButton(onClick = { onAdjustFontScale(-0.1f) }) {
+                        OutlinedButton(
+                            onClick = { onAdjustFontScale(-0.1f) },
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                            modifier = Modifier.defaultMinSize(minWidth = 44.dp, minHeight = 36.dp)
+                        ) {
                             Text("א-", fontWeight = FontWeight.Bold)
                         }
                     }
 
-                    FilledTonalButton(
-                        onClick = {
-                            if (isTtsSpeaking) {
-                                onStopSpeak()
-                            } else {
-                                val textToRead = if (sessionState.isFocusMode) {
-                                    paragraph.sentences.getOrElse(sessionState.focusedSentenceIndex) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        FilledTonalButton(
+                            onClick = {
+                                if (isTtsSpeaking) {
+                                    onStopSpeak()
+                                } else {
+                                    val textToRead = if (sessionState.isFocusMode) {
+                                        paragraph.sentences.getOrElse(sessionState.focusedSentenceIndex) {
+                                            paragraph.sentences.joinToString(" ")
+                                        }
+                                    } else {
                                         paragraph.sentences.joinToString(" ")
                                     }
-                                } else {
-                                    paragraph.sentences.joinToString(" ")
+                                    onSpeakText(textToRead)
                                 }
-                                onSpeakText(textToRead)
-                            }
-                        }
-                    ) {
-                        Icon(
-                            imageVector = if (isTtsSpeaking) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(Modifier.width(4.dp))
-                        Text(if (isTtsSpeaking) "עצור" else "הקרא")
-                    }
-
-                    FilterChip(
-                        selected = sessionState.isFocusMode,
-                        onClick = onToggleFocusMode,
-                        leadingIcon = {
+                            },
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                            modifier = Modifier.defaultMinSize(minHeight = 36.dp)
+                        ) {
                             Icon(
-                                imageVector = Icons.Default.CenterFocusStrong,
+                                imageVector = if (isTtsSpeaking) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
                                 contentDescription = null,
                                 modifier = Modifier.size(18.dp)
                             )
-                        },
-                        label = { Text("פוקוס") }
-                    )
+                            Spacer(Modifier.width(4.dp))
+                            Text(if (isTtsSpeaking) "עצור" else "הקראה", maxLines = 1)
+                        }
+
+                        FilterChip(
+                            selected = sessionState.isFocusMode,
+                            onClick = onToggleFocusMode,
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.CenterFocusStrong,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(17.dp)
+                                )
+                            },
+                            label = { Text("פוקוס", maxLines = 1) }
+                        )
+                    }
                 }
             }
 
-            // Paragraph Reading Card (1 paragraph per page, tap-to-dictionary + focus mode)
+            // Paragraph Reading Card
             Card(
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(containerColor = ReadingCardSurface),
@@ -222,13 +251,13 @@ fun ActiveReadingScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
-                    modifier = Modifier.padding(22.dp),
+                    modifier = Modifier.padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     if (sessionState.isFocusMode) {
                         Text(
-                            text = "🎯 מצב פוקוס פעיל: לחץ על משפט כדי להתמקד בו",
-                            style = MaterialTheme.typography.bodyMedium,
+                            text = "🎯 מצב פוקוס: לחץ על משפט כדי להתמקד בו",
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                             color = DetectiveBlue
                         )
                         paragraph.sentences.forEachIndexed { idx, sentence ->
@@ -257,7 +286,7 @@ fun ActiveReadingScreen(
                             onClick = onAdvanceFocusedSentence,
                             modifier = Modifier.align(Alignment.End)
                         ) {
-                            Text("הדגש משפט הבא ⬅️")
+                            Text("המשפט הבא ⬅️")
                         }
                     } else {
                         SentenceWithClickableVocabulary(
@@ -272,7 +301,7 @@ fun ActiveReadingScreen(
 
                     if (story.vocabulary.isNotEmpty()) {
                         Text(
-                            text = "💡 טיפ: מילים עם קו תחתון נפתחות בלחיצה להסבר ודוגמה!",
+                            text = "💡 מילים עם קו תחתון נפתחות בלחיצה להסבר מהיר",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -280,20 +309,22 @@ fun ActiveReadingScreen(
                 }
             }
 
-            // Optional AI "I didn't understand the paragraph" button (ONLY if Gemini API Key configured)
+            // Optional AI Explanation Button
             if (isAiEnabled) {
                 FilledTonalButton(
                     onClick = onRequestAiExplanation,
                     shape = RoundedCornerShape(16.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
                 ) {
                     Icon(Icons.Default.Psychology, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
-                    Text("לא הבנתי את הפסקה – הסבר לי בפשטות ✨")
+                    Text("לא הבנתי עד הסוף – תסביר לי בקצרה ✨")
                 }
             }
 
-            // Checkpoint Question at end of paragraph (if present)
+            // Checkpoint Question Card
             if (checkpoint != null) {
                 CheckpointQuestionCard(
                     checkpoint = checkpoint,
@@ -303,9 +334,9 @@ fun ActiveReadingScreen(
                 )
             }
 
-            // Paragraph Navigation Buttons
+            // Paragraph Navigation Buttons (heightIn avoids text clipping)
             Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 4.dp, bottom = 16.dp)
@@ -317,11 +348,12 @@ fun ActiveReadingScreen(
                             onGoToParagraph(paragraphIndex - 1)
                         },
                         shape = RoundedCornerShape(16.dp),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .height(54.dp)
+                            .heightIn(min = 54.dp)
                     ) {
-                        Text("הפסקה הקודמת")
+                        Text("החלק הקודם")
                     }
                 }
 
@@ -336,15 +368,16 @@ fun ActiveReadingScreen(
                     },
                     enabled = isCheckpointSolved,
                     shape = RoundedCornerShape(16.dp),
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
                     modifier = Modifier
-                        .weight(1.5f)
-                        .height(54.dp)
+                        .weight(1.4f)
+                        .heightIn(min = 54.dp)
                 ) {
                     Text(
                         text = if (paragraphIndex + 1 < totalParagraphs) {
-                            "לפסקה הבאה ⬅️"
+                            "לחלק הבא ⬅️"
                         } else {
-                            "למשימות ההבנה! 🕵️‍♂️"
+                            "לפיצוח השאלות! 🕵️"
                         },
                         style = MaterialTheme.typography.titleMedium
                     )
@@ -353,7 +386,6 @@ fun ActiveReadingScreen(
         }
     }
 
-    // Tap-to-Dictionary Dialog
     sessionState.selectedVocabWord?.let { vocab ->
         VocabularyPopupDialog(
             item = vocab,
@@ -364,7 +396,6 @@ fun ActiveReadingScreen(
         )
     }
 
-    // Optional AI Paragraph Explanation BottomSheet
     if (sessionState.showAiExplanationSheet) {
         ModalBottomSheet(
             onDismissRequest = onDismissAiExplanation
@@ -372,11 +403,12 @@ fun ActiveReadingScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .navigationBarsPadding()
                     .padding(horizontal = 24.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Text(
-                    text = "✨ הסבר קצר מהבלש החכם",
+                    text = "✨ פירוש מהיר של הפסקה",
                     style = MaterialTheme.typography.headlineSmall
                 )
                 if (sessionState.isExplainingParagraph) {
@@ -385,7 +417,7 @@ fun ActiveReadingScreen(
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         CircularProgressIndicator(modifier = Modifier.size(26.dp))
-                        Text("מכין הסבר פשוט בשבילך...")
+                        Text("מנתח את הפסקה עבורך...")
                     }
                 } else {
                     val explanation = sessionState.aiParagraphExplanation.orEmpty()
@@ -393,18 +425,21 @@ fun ActiveReadingScreen(
                         text = explanation,
                         style = MaterialTheme.typography.bodyLarge
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
                         FilledTonalButton(onClick = { onSpeakText(explanation) }) {
                             Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null)
                             Spacer(Modifier.width(6.dp))
-                            Text("השמע הסבר")
+                            Text("השמע")
                         }
                         Button(onClick = onDismissAiExplanation) {
                             Text("הבנתי, תודה!")
                         }
                     }
                 }
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(12.dp))
             }
         }
     }
@@ -489,8 +524,9 @@ private fun CheckpointQuestionCard(
                     Spacer(Modifier.width(8.dp))
                 }
                 Text(
-                    text = if (isSolved) "תחנת בדיקה הושלמה בהצלחה!" else "🛑 שאלת עצירה קצרה לפני שממשיכים:",
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                    text = if (isSolved) "בדיקת הביניים עברה בהצלחה!" else "🛑 בדיקת הבנה מהירה לפני שממשיכים:",
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    modifier = Modifier.weight(1f)
                 )
             }
 
@@ -525,7 +561,7 @@ private fun CheckpointQuestionCard(
 
             if (showWrongFeedback && !isSolved) {
                 Text(
-                    text = "כמעט! קרא שוב את הפסקה למעלה ונסה את האפשרות המתאימה 🔍",
+                    text = "לא מדויק – בדוק שוב בפסקה למעלה ונסה את האפשרות השנייה 🔍",
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
                 )
