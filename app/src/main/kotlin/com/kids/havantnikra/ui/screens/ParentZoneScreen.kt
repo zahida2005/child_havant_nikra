@@ -79,6 +79,8 @@ fun ParentZoneScreen(
     onLoadModels: () -> Unit,
     onTestAndSaveGemini: () -> Unit,
     onClearGeminiKey: () -> Unit,
+    listenMarkCount: Int = 0,
+    onClearListenMarks: () -> Unit = {},
     onImportJsonUri: (Uri) -> Unit,
     onBack: () -> Unit
 ) {
@@ -370,6 +372,32 @@ fun ParentZoneScreen(
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
                             )
                         }
+                    }
+                }
+            }
+
+            item {
+                Card(
+                    shape = RoundedCornerShape(22.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(18.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text("🎧 מעקב הקראה", style = MaterialTheme.typography.titleLarge)
+                        Text(
+                            text = "ברשימת הסיפורים מופיעה נקודה ליד סיפור שהופעלה בו הקראה: סגול = לפני התשובה הראשונה, תכלת = אחריה.",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Text("סיפורים מסומנים: $listenMarkCount", style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold))
+                        OutlinedButton(
+                            onClick = onClearListenMarks,
+                            enabled = listenMarkCount > 0,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 46.dp)
+                        ) { Text("נקה את כל הסימונים") }
                     }
                 }
             }

@@ -52,6 +52,8 @@ fun AppNavGraph(repository: ReadingRepository) {
 
     val ttsManager = remember { HebrewTtsManager(context) }
     val isTtsSpeaking by ttsManager.isSpeaking.collectAsState()
+    val listenTracker = remember { com.kids.havantnikra.ui.util.ListenTracker(context) }
+    val listenMarks by listenTracker.marks.collectAsState()
 
     DisposableEffect(Unit) {
         onDispose {
@@ -108,6 +110,7 @@ fun AppNavGraph(repository: ReadingRepository) {
             HomeScreen(
                 uiState = homeState,
                 aiCreatorState = aiCreatorState,
+                listenMarks = listenMarks,
                 onSelectLevel = appViewModel::selectLevelFilter,
                 onSelectTag = appViewModel::selectTagFilter,
                 onOpenStory = { storyId ->
@@ -153,6 +156,8 @@ fun AppNavGraph(repository: ReadingRepository) {
                 onTestAndSaveGemini = appViewModel::testAndSaveGeminiConnection,
                 onLoadModels = appViewModel::loadAvailableGeminiModels,
                 onClearGeminiKey = appViewModel::clearGeminiApiKey,
+                listenMarkCount = listenMarks.size,
+                onClearListenMarks = listenTracker::clearAll,
                 onImportJsonUri = { uri -> appViewModel.importStoriesFromUri(context, uri) },
                 onBack = { navController.popBackStack() }
             )
@@ -211,7 +216,10 @@ fun AppNavGraph(repository: ReadingRepository) {
                             isTtsSpeaking = isTtsSpeaking,
                             savedWordSet = savedWordSet,
                             onAdjustFontScale = appViewModel::adjustFontScale,
-                            onSpeakText = ttsManager::speak,
+                            onSpeakText = { text ->
+                                listenTracker.record(storyId, sessionViewModel.hasAnsweredFirstQuestion)
+                                ttsManager.speak(text)
+                            },
                             onStopSpeak = ttsManager::stop,
                             onToggleFocusMode = sessionViewModel::toggleFocusMode,
                             onSelectFocusedSentence = sessionViewModel::selectFocusedSentence,

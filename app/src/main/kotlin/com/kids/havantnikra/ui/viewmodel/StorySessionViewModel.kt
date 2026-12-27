@@ -104,7 +104,13 @@ class StorySessionViewModel(
         _uiState.value = _uiState.value.copy(selectedVocabWord = null)
     }
 
+    /** True once the child attempted any comprehension question in this session. */
+    @Volatile
+    var hasAnsweredFirstQuestion: Boolean = false
+        private set
+
     fun answerCheckpoint(paragraphIndex: Int, optionIndex: Int) {
+        hasAnsweredFirstQuestion = true
         val cur = _uiState.value
         val checkpoint = cur.story?.paragraphs?.getOrNull(paragraphIndex)?.checkpointQuestion ?: return
         if (optionIndex == checkpoint.correctIndex) {

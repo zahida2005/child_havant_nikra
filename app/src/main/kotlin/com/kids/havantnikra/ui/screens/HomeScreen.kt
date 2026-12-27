@@ -2,6 +2,7 @@ package com.kids.havantnikra.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -87,6 +88,7 @@ import com.kids.havantnikra.ui.viewmodel.HomeUiState
 fun HomeScreen(
     uiState: HomeUiState,
     aiCreatorState: AiStoryCreatorState,
+    listenMarks: Map<String, com.kids.havantnikra.ui.util.ListenMark> = emptyMap(),
     onSelectLevel: (ReadingLevel?) -> Unit,
     onSelectTag: (String?) -> Unit,
     onOpenStory: (String) -> Unit,
@@ -233,8 +235,35 @@ fun HomeScreen(
                 StoryListCard(
                     story = story,
                     progress = uiState.progressMap[story.id],
+                    listenMark = listenMarks[story.id],
                     onClick = { onOpenStory(story.id) }
                 )
+            }
+
+            if (listenMarks.isNotEmpty()) {
+                item {
+                    Surface(
+                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            listOf(
+                                Color(0xFF8E24AA) to "סגול: הוקרא לפני השאלה הראשונה",
+                                Color(0xFF00B8D4) to "תכלת: הוקרא אחרי השאלה הראשונה"
+                            ).forEach { (c, label) ->
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Box(Modifier.size(14.dp).clip(CircleShape).background(c))
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(label, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold))
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -474,6 +503,7 @@ private fun VocabularyBannerCard(
 private fun StoryListCard(
     story: Story,
     progress: StoryProgressInfo?,
+    listenMark: com.kids.havantnikra.ui.util.ListenMark? = null,
     onClick: () -> Unit
 ) {
     val isCompleted = progress != null
@@ -556,6 +586,18 @@ private fun StoryListCard(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth()
             ) {
+                if (listenMark != null) {
+                    Box(
+                        modifier = Modifier
+                            .size(14.dp)
+                            .clip(CircleShape)
+                            .background(
+                                if (listenMark == com.kids.havantnikra.ui.util.ListenMark.BEFORE_FIRST_ANSWER)
+                                    Color(0xFF8E24AA) else Color(0xFF00B8D4)
+                            )
+                    )
+                    Spacer(Modifier.width(8.dp))
+                }
                 Text(
                     text = story.title,
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
